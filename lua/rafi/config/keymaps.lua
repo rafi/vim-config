@@ -132,11 +132,6 @@ end, { desc = 'Quickfix List' })
 map('n', '[q', vim.cmd.cprev, { desc = 'Previous Quickfix' })
 map('n', ']q', vim.cmd.cnext, { desc = 'Next Quickfix' })
 
--- formatting
--- map({ 'n', 'x' }, '<leader>cf', function()
--- 	require('rafi.util.format').format({ force = true })
--- end, { desc = 'Format' })
-
 -- diagnostic
 local diagnostic_goto = function(next, severity)
 	return function()
@@ -369,7 +364,7 @@ map('x', 'A',  blockwise_force('A'),  { expr = true, noremap = true, desc = 'Blo
 map('n', ']a', '<cmd>lnext<CR>', { desc = 'Next Loclist' })
 map('n', '[a', '<cmd>lprev<CR>', { desc = 'Previous Loclist' })
 
--- Whitespace jump (see plugin/whitespace.vim)
+-- Whitespace jump
 map('n', ']z', function() whitespace_jump(1) end, { desc = 'Next Whitespace' })
 map('n', '[z', function() whitespace_jump(-1) end, { desc = 'Previous Whitespace' })
 
@@ -416,7 +411,7 @@ vim.api.nvim_create_user_command('RafiRoot', function()
 end, { desc = 'Roots for the current buffer' })
 map('n', '<leader>cir', '<cmd>RafiRoot<CR>', { silent = true, desc = 'Root' })
 map('n', '<leader>cil', function() Snacks.picker.lsp_config() end, { desc = 'LSP Info' })
-map({ 'n', 'x' }, '<leader>cs', function() formatter_select() end, { desc = 'Formatter Select' })
+map({ 'n', 'x' }, '<leader>cs', function() require('rafi.util.format').select() end, { desc = 'Formatter Select' })
 
 -- Start new line from any cursor position in insert-mode
 map('i', '<S-Return>', '<C-o>o', { desc = 'Start Newline' })
@@ -453,7 +448,7 @@ map('n', '<Leader>bf', function()
 end, { desc = 'Diff Windows in Tab' })
 
 -- External diff
-map('n', '<Leader>bF', '<cmd>!' .. vim.g.diffprg .. ' % #<CR>', { desc = 'Diff with' .. vim.g.diffprg })
+map('n', '<Leader>bF', '<cmd>!' .. vim.g.diffprg .. ' % #<CR>', { desc = 'Diff with ' .. vim.g.diffprg })
 
 -- }}}
 -- Command & History {{{
@@ -537,10 +532,6 @@ map({ 'n', 'x' }, '<leader>go', function() Snacks.gitbrowse() end, { desc = 'Git
 
 -- Terminal Mappings
 map('t', '<C-g>', '<C-\\><C-n>', { desc = 'Enter Normal Mode' })
-
--- todo.md
-map('n', '<Leader>mk', function() require('rafi.util.todo-md').open() end, { desc = 'Open todo.md' })
-map('n', '<Leader>mK', function() require('rafi.util.todo-md').find_snacks() end, { desc = 'Open todo.md' })
 
 if vim.fn.has('mac') then
 	-- Open the macOS dictionary on current word
@@ -756,79 +747,6 @@ function _G.toggle_list(name) -- {{{
 		vim.cmd([[ botright lopen ]])
 	else
 		vim.cmd([[ botright copen ]])
-	end
-end -- }}}
-
--- Display a list of formatters and apply the selected one.
-function _G.formatter_select() -- {{{
-	local buf = vim.api.nvim_get_current_buf()
-	local is_visual = vim.tbl_contains({ 'v', 'V', '\22' }, vim.fn.mode())
-	local cur_start, cur_end
-	if is_visual then
-		cur_start = vim.fn.getpos('.')
-		cur_end = vim.fn.getpos('v')
-	end
-
-	-- Collect various sources of formatters.
-	---@class rafi.Formatter
-	---@field kind string
-	---@field name string
-	---@field client rafi.util.format.Resolved
-
-	---@type rafi.Formatter[]
-	local sources = {}
-	local fmts = require('rafi.util.format').resolve(buf)
-	for _, fmt in ipairs(fmts) do
-		vim.tbl_map(function(resolved)
-			table.insert(sources, {
-				kind = fmt.name,
-				name = resolved,
-				client = fmt,
-			})
-		end, fmt.resolved)
-	end
-
-	local total_sources = #sources
-
-	-- Apply formatter source on buffer.
-	---@param bufnr number
-	---@param source rafi.Formatter
-	local apply_source = function(bufnr, source)
-		if source == nil then
-			return
-		end
-		local ok, err = pcall(source.client.format, bufnr)
-		if not ok then
-			vim.notify(
-				'Formatter `' .. source.name .. '` failed\n' .. tostring(err),
-				vim.log.levels.ERROR
-			)
-		end
-	end
-
-	if total_sources == 1 then
-		apply_source(buf, sources[1])
-	elseif total_sources > 1 then
-		-- Display a list of sources to choose from
-		vim.ui.select(sources, {
-			prompt = 'Select a formatter',
-			format_item = function(item)
-				return item.name .. ' (' .. item.kind .. ')'
-			end,
-		}, function(selected)
-			if is_visual then
-				-- Restore visual selection
-				vim.fn.setpos('.', cur_start)
-				vim.cmd([[normal! v]])
-				vim.fn.setpos('.', cur_end)
-			end
-			apply_source(buf, selected)
-		end)
-	else
-		vim.notify(
-			'No configured formatters for this filetype.',
-			vim.log.levels.WARN
-		)
 	end
 end -- }}}
 

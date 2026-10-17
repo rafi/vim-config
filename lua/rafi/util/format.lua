@@ -211,6 +211,74 @@ function M.format(opts)
 	end
 end
 
+-- Let the user pick a formatter for the current buffer and apply it. One
+-- source formats right away, several are offered through vim.ui.select.
+function M.select()
+	local buf = vim.api.nvim_get_current_buf()
+	local is_visual = vim.tbl_contains({ 'v', 'V', '\22' }, vim.fn.mode())
+	local cur_start, cur_end
+	if is_visual then
+		cur_start = vim.fn.getpos('.')
+		cur_end = vim.fn.getpos('v')
+	end
+
+	-- One entry per resolved formatter, tagged with the source it came from.
+	---@class rafi.util.format.Source
+	---@field kind string
+	---@field name string
+	---@field client rafi.util.format.Resolved
+
+	---@type rafi.util.format.Source[]
+	local sources = {}
+	for _, fmt in ipairs(M.resolve(buf)) do
+		for _, resolved in ipairs(fmt.resolved) do
+			sources[#sources + 1] = {
+				kind = fmt.name,
+				name = resolved,
+				client = fmt,
+			}
+		end
+	end
+
+	---@param source rafi.util.format.Source
+	local apply_source = function(source)
+		local ok, err = pcall(source.client.format, buf)
+		if not ok then
+			vim.notify(
+				('Formatter `%s` failed\n%s'):format(source.name, err),
+				vim.log.levels.ERROR
+			)
+		end
+	end
+
+	if #sources == 1 then
+		apply_source(sources[1])
+	elseif #sources > 1 then
+		vim.ui.select(sources, {
+			prompt = 'Select a formatter',
+			format_item = function(item)
+				return item.name .. ' (' .. item.kind .. ')'
+			end,
+		}, function(selected)
+			if selected == nil then
+				return
+			end
+			if is_visual then
+				-- Restore visual selection before formatting it
+				vim.fn.setpos('.', cur_start)
+				vim.cmd([[normal! v]])
+				vim.fn.setpos('.', cur_end)
+			end
+			apply_source(selected)
+		end)
+	else
+		vim.notify(
+			'No configured formatters for this filetype.',
+			vim.log.levels.WARN
+		)
+	end
+end
+
 ---@param buf? boolean
 function M.snacks_toggle(buf)
 	return Snacks.toggle({

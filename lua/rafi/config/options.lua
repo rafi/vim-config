@@ -154,7 +154,7 @@ vim.opt.diffopt:append({
 
 if not vim.g.vscode then
 	-- Faster timeout on mapped/key-code sequence to complete.
-	vim.opt.timeoutlen = vim.g.vscode and 1000 or 300
+	vim.opt.timeoutlen = 300
 	vim.opt.ttimeoutlen = 10
 end
 
