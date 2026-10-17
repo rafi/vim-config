@@ -115,6 +115,8 @@ M.defaults = {
 	'editor.mini-hipatterns',
 	'editor.namu',
 	'editor.packman',
+	'editor.snacks-explorer',
+	'editor.snacks-picker',
 	'editor.tmux-navigator',
 	'editor.todo-comments',
 	'editor.trouble',

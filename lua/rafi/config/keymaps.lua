@@ -172,10 +172,6 @@ if vim.lsp.inlay_hint then
 	Snacks.toggle.inlay_hints():map('<leader>uh')
 end
 
-map('n', '<leader>gL', function() Snacks.picker.git_log() end, { desc = 'Git Log (cwd)' })
-map('n', '<leader>gb', function() Snacks.picker.git_log_line() end, { desc = 'Git Blame Line' })
-map('n', '<leader>gf', function() Snacks.picker.git_log_file() end, { desc = 'Git Current File History' })
-map('n', '<leader>gl', function() Snacks.picker.git_log({ cwd = require('rafi.util.root').git() }) end, { desc = 'Git Log' })
 map({ 'n', 'x' }, '<leader>gB', function() Snacks.gitbrowse() end, { desc = 'Git Browse (open)' })
 map({'n', 'x' }, '<leader>gY', function()
 	Snacks.gitbrowse({ open = function(url) vim.fn.setreg('+', url) end, notify = false })
@@ -410,7 +406,6 @@ vim.api.nvim_create_user_command('RafiRoot', function()
 	require('rafi.util.root').info()
 end, { desc = 'Roots for the current buffer' })
 map('n', '<leader>cir', '<cmd>RafiRoot<CR>', { silent = true, desc = 'Root' })
-map('n', '<leader>cil', function() Snacks.picker.lsp_config() end, { desc = 'LSP Info' })
 map({ 'n', 'x' }, '<leader>cs', function() require('rafi.util.format').select() end, { desc = 'Formatter Select' })
 
 -- Start new line from any cursor position in insert-mode
@@ -527,7 +522,6 @@ if vim.fn.executable('lazygit') == 1 then
 	map('n', '<leader>gT', function() Snacks.lazygit() end, { desc = 'Lazygit (cwd)' })
 end
 
-map('n', '<leader>gm', function() Snacks.picker.git_log_line() end, { desc = 'Git Blame Line' })
 map({ 'n', 'x' }, '<leader>go', function() Snacks.gitbrowse() end, { desc = 'Git Browse (open)' })
 
 -- Terminal Mappings

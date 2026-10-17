@@ -116,6 +116,8 @@ write_json(config_dir .. '/rafi.json', {
 		'colorscheme.tokyonight',
 		'editor.auto-session',
 		'editor.packman',
+		'editor.snacks-explorer',
+		'editor.snacks-picker',
 		'editor.tmux-navigator',
 		'editor.todo-comments',
 		'editor.trouble',

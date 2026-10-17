@@ -84,12 +84,14 @@ local function map(lhs, cmd, desc)
 end
 
 -- These replace snacks' GitHub pickers.
--- NOTE: Conflict: octo wins over snacks (<leader>gi/gI/gp/gP) when enabled
+-- NOTE: Conflict: octo wins over editor.snacks-picker (<leader>gi/gI/gp/gP)
+-- when enabled.
 map('<leader>gi', 'Octo issue list', 'List Issues (Octo)')
 map('<leader>gI', 'Octo issue search', 'Search Issues (Octo)')
 map('<leader>gp', 'Octo pr list', 'List PRs (Octo)')
 map('<leader>gP', 'Octo pr search', 'Search PRs (Octo)')
 map('<leader>gr', 'Octo repo list', 'List Repos (Octo)')
--- NOTE: Conflict: octo wins over snacks <leader>gS (Git Stash) when enabled.
+-- NOTE: Conflict: octo wins over editor.snacks-picker <leader>gS (Git Stash)
+-- when enabled.
 -- editor.telescope also maps it.
 map('<leader>gS', 'Octo search', 'Search (Octo)')

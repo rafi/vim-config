@@ -91,8 +91,9 @@ pack.later(load)
 -- Each picker indexes its `cwd` option (default: Neovim's cwd) and re-scans
 -- when it differs from the last one, so "Root Dir" and "cwd" keys may scan.
 
--- NOTE: Conflict: editor.fff wins over snacks' <leader>ff, <leader>fF,
--- <leader>sg and <leader>sw when enabled. editor.telescope maps them too.
+-- NOTE: Conflict: editor.fff wins over editor.snacks-picker <leader>ff,
+-- <leader>fF, <leader>sg and <leader>sw when enabled. editor.telescope maps
+-- them too.
 -- stylua: ignore start
 vim.keymap.set('n', '<leader>ff', function() load() require('fff').find_files({ cwd = root() }) end, { desc = 'Find Files (Root Dir)' })
 vim.keymap.set('n', '<leader>fF', function() load() require('fff').find_files() end, { desc = 'Find Files (cwd)' })

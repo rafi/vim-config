@@ -1,4 +1,4 @@
--- File explorer tree (replaces the core Snacks explorer)
+-- File explorer tree (replaces the editor.snacks-explorer extra)
 -- Loads on :Neotree, its keys, or when Neovim starts on a directory.
 -- Derived from LazyVim (Apache-2.0), modified for this config:
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/editor/neo-tree.lua
@@ -373,7 +373,8 @@ local function map(lhs, rhs, desc, extra)
 	)
 end
 
--- Core Snacks skips its explorer and these keys when this extra is on.
+-- editor.snacks-explorer skips its explorer and these keys when this extra
+-- is on.
 -- stylua: ignore start
 map('<leader>fe', function() execute({ toggle = true, dir = root() })() end, 'Explorer NeoTree (Root Dir)')
 map('<leader>fE', function() execute({ toggle = true, dir = vim.uv.cwd() })() end, 'Explorer NeoTree (cwd)')

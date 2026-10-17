@@ -268,13 +268,13 @@ local function map(mode, lhs, rhs, desc)
 	vim.keymap.set(mode, lhs, rhs, { desc = desc })
 end
 
--- NOTE: Conflict: editor.fzf wins over the snacks picker keys.
--- editor.telescope and editor.fff map some too.
+-- NOTE: Conflict: editor.fzf wins over editor.snacks-picker keys, which
+-- skips keys already mapped. editor.telescope and editor.fff map some too.
 -- stylua: ignore start
 map('n', '<leader>,', '<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>', 'Switch Buffer')
 map('n', '<leader>/', pick('live_grep'), 'Grep (Root Dir)')
 map('n', '<leader>:', '<cmd>FzfLua command_history<cr>', 'Command History')
--- NOTE: Conflict: rafi.config.keymaps' <leader><space> (Visual Mode) wins.
+-- NOTE: Conflict: rafi.config.keymaps' <leader><leader> (Visual Mode) wins.
 -- map('n', '<leader><space>', pick('files'), 'Find Files (Root Dir)')
 
 -- Find
@@ -289,11 +289,9 @@ map('n', '<leader>fR', pick('oldfiles', { cwd = vim.uv.cwd() }), 'Recent (cwd)')
 
 -- Git
 map('n', '<leader>gc', '<cmd>FzfLua git_commits<CR>', 'Commits')
--- NOTE: Conflict: editor.fzf wins over snacks' <leader>gd. git.fugitive maps it
--- too.
+-- NOTE: Conflict: git.fugitive maps <leader>gd too.
 map('n', '<leader>gd', '<cmd>FzfLua git_diff<cr>', 'Git Diff (files)')
--- NOTE: Conflict: rafi.config.keymaps' <leader>gl (Git Log) wins.
--- map('n', '<leader>gl', '<cmd>FzfLua git_commits<CR>', 'Commits')
+map('n', '<leader>gl', '<cmd>FzfLua git_commits<CR>', 'Commits')
 map('n', '<leader>gs', '<cmd>FzfLua git_status<CR>', 'Status')
 map('n', '<leader>gS', '<cmd>FzfLua git_stash<cr>', 'Git Stash')
 

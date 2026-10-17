@@ -596,13 +596,14 @@ local function map(mode, lhs, rhs, desc)
 	vim.keymap.set(mode, lhs, rhs, { desc = desc })
 end
 
--- Keys override the snacks picker ones from plugin/snacks.lua (extras
--- are sourced later). Snacks-only pickers (icons, undo, projects, gh) stay.
+-- NOTE: Conflict: editor.telescope wins over editor.snacks-picker keys,
+-- which skips keys already mapped. With both on, the snacks-only pickers
+-- (icons, undo, projects, gh) stay.
 -- stylua: ignore start
 map('n', '<leader>,', '<cmd>Telescope buffers sort_mru=true sort_lastused=true<cr>', 'Switch Buffer')
 map('n', '<leader>/', pick('live_grep'), 'Grep (Root Dir)')
 map('n', '<leader>:', '<cmd>Telescope command_history<cr>', 'Command History')
--- NOTE: Conflict: rafi.config.keymaps' <leader><space> wins.
+-- NOTE: Conflict: rafi.config.keymaps' <leader><leader> (Visual Mode) wins.
 -- map('n', '<leader><space>', pick('files'), 'Find Files (Root Dir)')
 
 -- Find
@@ -617,12 +618,10 @@ map('n', '<leader>fR', pick('oldfiles', { cwd = vim.uv.cwd() }), 'Recent (cwd)')
 
 -- Git
 map('n', '<leader>gc', '<cmd>Telescope git_commits<CR>', 'Commits')
--- NOTE: Conflict: rafi.config.keymaps' <leader>gl (Git Log) wins.
--- map('n', '<leader>gl', '<cmd>Telescope git_commits<CR>', 'Commits')
+map('n', '<leader>gl', '<cmd>Telescope git_commits<CR>', 'Commits')
 map('n', '<leader>gs', '<cmd>Telescope git_status<CR>', 'Status')
 map('n', '<leader>gS', '<cmd>Telescope git_stash<cr>', 'Git Stash')
--- NOTE: Conflict: rafi.config.keymaps' <leader>gf (Git Current File History) wins.
--- map('n', '<leader>gf', function() load() require('telescope.builtin').find_files({ default_text = vim.fn.expand('<cword>') }) end, 'Find File')
+map('n', '<leader>gf', function() load() require('telescope.builtin').find_files({ default_text = vim.fn.expand('<cword>') }) end, 'Find File')
 
 -- Search
 map('n', '<leader>s"', '<cmd>Telescope registers<cr>', 'Registers')

@@ -400,7 +400,7 @@ other plugins are extras, and many of them are enabled by default, see
 | `lualine`      | [nvim-lualine/lualine.nvim] | Blazing fast and easy to configure statusline |
 | `mason`        | [mason-org/mason.nvim] | Portable package manager for Neovim |
 | `mini-icons`   | [nvim-mini/mini.icons] | Icon provider |
-| `snacks`       | [folke/snacks.nvim] | Collection of QoL plugins: picker, explorer, terminal, toggles (required) |
+| `snacks`       | [folke/snacks.nvim] | Collection of QoL plugins: picker settings, terminal, toggles (required) |
 | `theme-loader` | [rafi/theme-loader.nvim] | Use last-used colorscheme |
 
 [nvim-mini/mini.misc] always loads, it powers the lazy-loading helpers in
@@ -572,12 +572,14 @@ Extra: `editor.<name>`
 | `mini-move`       | [nvim-mini/mini.move] | Move lines and selections with Alt-h/j/k/l |
 | `mini-visits`     | [nvim-mini/mini.visits] | Track and reuse file system visits |
 | `namu`            | [bassamsdata/namu.nvim] | Flexible symbol navigation (LSP, treesitter, ctags, diagnostics) (enabled by default) |
-| `neo-tree`        | [nvim-neo-tree/neo-tree.nvim] | File explorer tree (replaces the core Snacks explorer) |
+| `neo-tree`        | [nvim-neo-tree/neo-tree.nvim] | File explorer tree (replaces the `snacks-explorer` extra) |
 | `oil`             | [stevearc/oil.nvim] | File explorer that lets you edit the filesystem like a buffer |
 | `outline`         | [hedyhli/outline.nvim] | Code outline sidebar powered by LSP |
 | `packman`         | [rafi/packman.nvim] | Review and apply vim.pack plugin updates in a picker (enabled by default) |
 | `quickhl`         | [t9md/vim-quickhl] | Highlight words quickly |
 | `rest`            | [rest-nvim/rest.nvim] | Fast Neovim http client written in Lua |
+| `snacks-explorer` | [folke/snacks.nvim] | File explorer sidebar, also opens directories (enabled by default) |
+| `snacks-picker`   | [folke/snacks.nvim] | Snacks picker keys and `vim.ui.select`. Keys another picker maps win (enabled by default) |
 | `suda`            | [lambdalisue/vim-suda] | Read or write files with sudo |
 | `telescope`       | [nvim-telescope/telescope.nvim] | Telescope as the picker (replaces snacks picker keys), with fzf-native and [jvgrootveld/telescope-zoxide] |
 | `thesaurus`       | [rafi/telescope-thesaurus.nvim] | Browse synonyms and definitions, via the snacks picker (telescope's with `editor.telescope`) |

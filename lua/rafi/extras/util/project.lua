@@ -44,7 +44,8 @@ end
 -- Stubs load the plugin first, setup() defines these commands.
 pack.command({ 'ProjectRoot', 'AddProject' }, load, { nargs = 0 })
 
--- NOTE: Conflict: project wins over snacks <leader>fp (Projects) when enabled
+-- NOTE: Conflict: project wins over editor.snacks-picker <leader>fp
+-- (Projects) when enabled.
 vim.keymap.set('n', '<leader>fp', pick_project, { desc = 'Projects' })
 
 -- Add a "Projects" button to the alpha dashboard, after "Find text".
