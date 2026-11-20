@@ -36,8 +36,10 @@ local function load()
 		return
 	end
 	loaded = true
+	-- Remove the stubs before the plugin defines the real commands. A stub
+	-- that triggered this load already removed itself (rafi.pack.command).
 	for _, name in ipairs({ 'VimwikiIndex', 'VimwikiUISelect' }) do
-		vim.api.nvim_del_user_command(name)
+		pcall(vim.api.nvim_del_user_command, name)
 	end
 	vim.pack.add({ 'https://github.com/vimwiki/vimwiki' })
 end
