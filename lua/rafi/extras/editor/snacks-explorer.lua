@@ -21,6 +21,11 @@ Snacks.config.explorer = Snacks.config.merge(Snacks.config.explorer or {}, {
 	replace_netrw = true,
 })
 
+-- File and top line under the cursor of each closed explorer, keyed by its
+-- directory. Kept for this Neovim run only.
+---@type table<string, {file: string, top: number}>
+local sessions = {}
+
 -- Directory of an explorer item, or of its parent when it's a file or a
 -- closed directory.
 ---@param item snacks.picker.Item
@@ -47,6 +52,13 @@ Snacks.config.picker = Snacks.config.merge(Snacks.config.picker or {}, {
 				auto_hide = { 'input' },
 			},
 			jump = { close = true },
+			-- Remember the cursor for this directory (see open() below).
+			on_close = function(picker)
+				local item = picker:current()
+				if item and item.file then
+					sessions[picker:cwd()] = { file = item.file, top = picker.list.top }
+				end
+			end,
 			actions = {
 				-- Find in path.
 				find_in_path = function(_, item)
@@ -116,6 +128,35 @@ local function explorer(cb)
 	end
 end
 
+-- Open the explorer. The cursor goes back to the file it was on when an
+-- explorer for the same directory was last closed, with the same scroll.
+-- Matches by path, so it still works after folders open or close.
+---@param opts? snacks.picker.explorer.Config|{}
+local function open(opts)
+	opts = opts or {}
+	local session = sessions[vim.fs.normalize(opts.cwd or vim.uv.cwd())]
+	if session and vim.uv.fs_stat(session.file) then
+		opts.on_show = function(picker)
+			-- Expand the parent folders in case they were closed since.
+			require('snacks.explorer.tree'):open(session.file)
+			picker:find({
+				on_done = function()
+					if picker.closed then
+						return
+					end
+					for item, idx in picker:iter() do
+						if item.file == session.file then
+							picker.list:view(idx, session.top)
+							return
+						end
+					end
+				end,
+			})
+		end
+	end
+	return Snacks.explorer(opts)
+end
+
 local function map(lhs, rhs, desc, opts)
 	opts = vim.tbl_extend('force', { desc = desc }, opts or {})
 	vim.keymap.set('n', lhs, rhs, opts)
@@ -124,8 +165,8 @@ end
 local remap = { remap = true }
 
 -- stylua: ignore start
-map('<leader>fe', function() Snacks.explorer({ cwd = root() }) end, 'Explorer Snacks (root dir)')
-map('<leader>fE', function() Snacks.explorer() end, 'Explorer Snacks (cwd)')
+map('<leader>fe', function() open({ cwd = root() }) end, 'Explorer Snacks (root dir)')
+map('<leader>fE', function() open() end, 'Explorer Snacks (cwd)')
 map('<leader>e', '<leader>fe', 'Explorer Snacks (root dir)', remap)
 map('<leader>E', '<leader>fE', 'Explorer Snacks (cwd)', remap)
 map('<localleader>e', '<leader>fe', 'Explorer Tree', remap)
