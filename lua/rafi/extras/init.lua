@@ -110,10 +110,11 @@ function M.load()
 	end
 end
 
+---Picker items, enabled extras first, each group by name.
 ---@return table[]
 function M.items()
 	local config = require('rafi.config')
-	return vim.tbl_map(function(extra)
+	local items = vim.tbl_map(function(extra)
 		return {
 			text = extra.name .. ' ' .. extra.desc,
 			name = extra.name,
@@ -122,6 +123,13 @@ function M.items()
 			enabled = config.enabled(extra.name),
 		}
 	end, M.available())
+	table.sort(items, function(a, b)
+		if a.enabled ~= b.enabled then
+			return a.enabled
+		end
+		return a.name < b.name
+	end)
+	return items
 end
 
 ---Picker to toggle extras. Changes apply after a restart.
@@ -132,8 +140,8 @@ function M.show()
 		layout = {
 			hidden = { 'input' },
 			layout = {
-				box = 'vertical',
-				width = 0.8,
+				box = 'horizontal',
+				width = 0.9,
 				min_width = 80,
 				height = 0.85,
 				{
@@ -148,7 +156,7 @@ function M.show()
 					{ win = 'input', height = 1, border = 'bottom' },
 					{ win = 'list', border = 'none' },
 				},
-				{ win = 'preview', title = '{preview}', border = true, height = 0.5 },
+				{ win = 'preview', title = '{preview}', border = false },
 			},
 		},
 		items = M.items(),

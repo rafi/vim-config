@@ -88,21 +88,16 @@ T['source() flags lazy.nvim leftovers'] = function()
 	H.expect.no_equality(notified[2]:find('rafi.util.root', 1, true), nil)
 end
 
-T['items() reflects toggle()'] = function()
+T['items() reflects toggle(), enabled first'] = function()
 	vim.fn.writefile({ vim.json.encode({ extras = {} }) }, vim.g.rafi_json)
 	local function enabled()
-		local ret = {}
-		for _, item in ipairs(extras.items()) do
-			ret[item.name] = item.enabled
-		end
-		return ret
+		return vim.tbl_map(function(item)
+			return item.name .. (item.enabled and ' on' or '')
+		end, extras.items())
 	end
-	H.eq(
-		enabled(),
-		{ ['demo.a'] = false, ['demo.b'] = false, ['demo.c'] = false }
-	)
-	config.toggle('demo.a')
-	H.eq(enabled(), { ['demo.a'] = true, ['demo.b'] = false, ['demo.c'] = false })
+	H.eq(enabled(), { 'demo.a', 'demo.b', 'demo.c' })
+	config.toggle('demo.c')
+	H.eq(enabled(), { 'demo.c on', 'demo.a', 'demo.b' })
 end
 
 return T
