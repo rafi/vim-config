@@ -110,20 +110,20 @@ Snacks.config.picker = Snacks.config.merge(Snacks.config.picker or {}, {
 	},
 })
 
--- Toggle focus of an open explorer, or open one with `cb`.
+-- Close a focused explorer. Otherwise run `cb`, which opens an explorer or
+-- reveals the current file in the open one, then focus the explorer.
 ---@param cb fun()
 local function explorer(cb)
 	return function()
-		local pickers = Snacks.picker.get({ source = 'explorer' })
-		for _, p in pairs(pickers) do
-			if p:is_focused() then
-				p:close()
-			else
-				p:focus()
-			end
+		local picker = Snacks.picker.get({ source = 'explorer' })[1]
+		if picker and picker:is_focused() then
+			picker:close()
+			return
 		end
-		if #pickers == 0 then
-			cb()
+		cb()
+		picker = Snacks.picker.get({ source = 'explorer' })[1]
+		if picker then
+			picker:focus()
 		end
 	end
 end
@@ -157,6 +157,24 @@ local function open(opts)
 	return Snacks.explorer(opts)
 end
 
+-- Reveal the current file in the explorer. When none is open, open one at
+-- `cwd` first. Snacks.explorer.reveal() ignores `cwd` and opens at the
+-- current directory.
+---@param cwd string
+local function reveal(cwd)
+	local file = vim.api.nvim_buf_get_name(0)
+	if Snacks.picker.get({ source = 'explorer' })[1] then
+		Snacks.explorer.reveal({ file = file })
+		return
+	end
+	Snacks.explorer({
+		cwd = cwd,
+		on_show = function()
+			Snacks.explorer.reveal({ file = file })
+		end,
+	})
+end
+
 local function map(lhs, rhs, desc, opts)
 	opts = vim.tbl_extend('force', { desc = desc }, opts or {})
 	vim.keymap.set('n', lhs, rhs, opts)
@@ -171,6 +189,6 @@ map('<leader>e', '<leader>fe', 'Explorer Snacks (root dir)', remap)
 map('<leader>E', '<leader>fE', 'Explorer Snacks (cwd)', remap)
 map('<localleader>e', '<leader>fe', 'Explorer Tree', remap)
 map('<localleader>E', '<leader>fE', 'Explorer Tree (cwd)', remap)
-map('<localleader>a', explorer(function() Snacks.explorer.reveal({ cwd = root() }) end), 'Reveal in Explorer')
-map('<localleader>A', explorer(function() Snacks.explorer.reveal() end), 'Reveal in Explorer (cwd)')
+map('<localleader>a', explorer(function() reveal(root()) end), 'Reveal in Explorer')
+map('<localleader>A', explorer(function() reveal(vim.uv.cwd()) end), 'Reveal in Explorer (cwd)')
 -- stylua: ignore end
