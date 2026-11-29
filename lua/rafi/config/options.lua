@@ -51,7 +51,10 @@ vim.g.deprecation_warnings = false
 vim.g.trouble_lualine = true
 
 -- Skip clipboard over SSH, so the OSC 52 integration works.
-vim.opt.clipboard = vim.env.SSH_CONNECTION and '' or 'unnamedplus' -- Sync with system clipboard
+if vim.env.SSH_TTY then
+	vim.g.clipboard = 'osc52'
+end
+vim.opt.clipboard = 'unnamedplus' -- Sync with system clipboard
 vim.opt.completeopt = 'menu,menuone,noselect'
 vim.opt.conceallevel = 2 -- Hide * markup for bold and italic, but not markers with substitutions
 vim.opt.confirm = true -- Confirm to save changes before exiting modified buffer
