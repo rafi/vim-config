@@ -3,22 +3,7 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/editor.lua
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
-	vim.pack.add({ 'https://github.com/folke/trouble.nvim' })
-	-- Setup creates the :Trouble command, replacing the stub below.
-	require('trouble').setup({
-		modes = {
-			lsp = {
-				win = { position = 'right' },
-			},
-		},
-	})
-end
+local load = require('rafi.util.trouble').load
 
 pack.later(load)
 
