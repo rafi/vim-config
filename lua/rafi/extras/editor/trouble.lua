@@ -3,6 +3,9 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/editor.lua
 local pack = require('rafi.pack')
 
+---@type { get: fun(): string, has: fun(): boolean }?
+local symbols
+
 local loaded = false
 local function load()
 	if loaded then
@@ -10,15 +13,40 @@ local function load()
 	end
 	loaded = true
 	vim.pack.add({ 'https://github.com/folke/trouble.nvim' })
+	local trouble = require('trouble')
 	-- Setup creates the :Trouble command, replacing the stub below.
-	require('trouble').setup({
+	trouble.setup({
 		modes = {
 			lsp = {
 				win = { position = 'right' },
 			},
 		},
 	})
+	-- statusline() loads Trouble's sources, and a later setup() would drop
+	-- their modes, so it must run after setup.
+	symbols = trouble.statusline({
+		mode = 'symbols',
+		groups = {},
+		title = false,
+		filter = { range = true },
+		format = '{kind_icon}{symbol.name:Normal}',
+		hl_group = 'lualine_c_normal',
+	})
 end
+
+-- Show code structure in statusline.
+-- Allow it to be overridden for some buffer types (see autocmds).
+require('rafi.util.lualine').add('lualine_c', {
+	function()
+		return symbols.get()
+	end,
+	cond = function()
+		return symbols ~= nil
+			and vim.g.trouble_lualine
+			and vim.b.trouble_lualine ~= false
+			and symbols.has()
+	end,
+})
 
 pack.later(load)
 

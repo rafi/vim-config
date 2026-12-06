@@ -109,6 +109,43 @@ T['sets a colorscheme'] = function()
 	H.expect.no_equality(child.g.colors_name, vim.NIL)
 end
 
+T['shows all or current-buffer diagnostics in Trouble with lualine enabled'] = function()
+	child.lua([[
+		local ns = vim.api.nvim_create_namespace('rafi-test-trouble')
+		for _, label in ipairs({ 'current', 'other' }) do
+			local buf = vim.api.nvim_create_buf(true, false)
+			vim.api.nvim_buf_set_name(buf, 'rafi-test-' .. label .. '.txt')
+			vim.diagnostic.set(ns, buf, { { lnum = 0, col = 0, message = label } })
+			if label == 'current' then vim.api.nvim_set_current_buf(buf) end
+		end
+	]])
+
+	local function messages(count)
+		return child.lua(
+			[[
+			local trouble = require('trouble')
+			local count = ...
+			local messages
+			vim.wait(1000, function()
+				messages = vim.tbl_map(function(item) return item.item.message end,
+					trouble.get_items('diagnostics'))
+				return #messages == count
+			end)
+			table.sort(messages)
+			return messages
+		]],
+			{ count }
+		)
+	end
+
+	child.type_keys(' xx')
+	H.eq(messages(2), { 'current', 'other' })
+	child.type_keys(' xx')
+	H.eq(messages(0), {})
+	child.type_keys(' xX')
+	H.eq(messages(1), { 'current' })
+end
+
 -- vim.pack.add() waits on the event loop while it installs a plugin, which
 -- must not run `later` callbacks before startup finished.
 T['holds rafi.pack.later until VimEnter'] = function()
