@@ -104,6 +104,20 @@ require('snacks').setup({
 				ignored = true,
 				exclude = { '.git', '.cache', '.tests', '.helm' },
 			},
+			-- The 'default' preset, bigger and with a wider diff preview.
+			-- Narrow screens keep the stacked 'vertical' preset.
+			git_status = {
+				layout = function()
+					if vim.o.columns < 120 then
+						return 'vertical'
+					end
+					-- Snacks merges these into the preset, `[2]` is its preview window.
+					return {
+						preset = 'default',
+						layout = { width = 0.95, height = 0.90, [2] = { width = 0.65 } },
+					}
+				end,
+			},
 			grep = {
 				hidden = true,
 				ignored = true,
