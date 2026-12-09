@@ -23,15 +23,7 @@ end
 
 require('rafi.pack').command('BlameToggle', load, { desc = 'Toggle Git blame' })
 
-vim.keymap.set(
-	'n',
-	'<leader>gb',
-	'<cmd>BlameToggle virtual<CR>',
-	{ desc = 'Git blame' }
-)
-vim.keymap.set(
-	'n',
-	'<leader>gB',
-	'<cmd>BlameToggle window<CR>',
-	{ desc = 'Git blame (window)' }
-)
+-- stylua: ignore start
+vim.keymap.set('n', '<leader>gb', '<cmd>BlameToggle virtual<CR>', { desc = 'Git blame' })
+vim.keymap.set('n', '<leader>gB', '<cmd>BlameToggle window<CR>', { desc = 'Git blame (window)' })
+-- stylua: ignore end

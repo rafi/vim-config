@@ -60,15 +60,7 @@ vim.api.nvim_create_autocmd({ 'WinEnter', 'BufEnter' }, {
 	end,
 })
 
-vim.keymap.set(
-	'n',
-	'<leader>gD',
-	'<cmd>DiffviewFileHistory %<CR>',
-	{ desc = 'Diff File' }
-)
-vim.keymap.set(
-	'n',
-	'<leader>gv',
-	'<cmd>DiffviewOpen<CR>',
-	{ desc = 'Diff View' }
-)
+-- stylua: ignore start
+vim.keymap.set('n', '<leader>gD', '<cmd>DiffviewFileHistory %<CR>', { desc = 'Diff File' })
+vim.keymap.set('n', '<leader>gv', '<cmd>DiffviewOpen<CR>', { desc = 'Diff View' })
+-- stylua: ignore end
