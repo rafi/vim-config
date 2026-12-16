@@ -437,7 +437,6 @@ Extra: `ai.<name>`
 | ---------------- | -------------- | ---------------------- |
 | `avante`         | [avante-corp/avante.nvim] | Cursor-like AI chat and edit sidebar |
 | `claudecode`     | [coder/claudecode.nvim] | Claude Code integration |
-| `codeium`        | [Exafunction/windsurf.nvim] | Codeium completion (run `:Codeium Auth` once to sign in) |
 | `copilot`        | [zbirenbaum/copilot.lua] | GitHub Copilot (run `:Copilot auth` once to sign in) |
 | `copilot-chat`   | [CopilotC-Nvim/CopilotChat.nvim] | Chat with GitHub Copilot |
 | `copilot-native` | Neovim's native inline completion | Copilot language server inline completion (needs `:LspCopilotSignIn`, exclusive with `ai.copilot`) |
@@ -450,7 +449,6 @@ and `vim.g.ai_cmp` selects completion-menu or inline suggestions.
 
 [avante-corp/avante.nvim]: https://github.com/avante-corp/avante.nvim
 [coder/claudecode.nvim]: https://github.com/coder/claudecode.nvim
-[Exafunction/windsurf.nvim]: https://github.com/Exafunction/windsurf.nvim
 [zbirenbaum/copilot.lua]: https://github.com/zbirenbaum/copilot.lua
 [CopilotC-Nvim/CopilotChat.nvim]: https://github.com/CopilotC-Nvim/CopilotChat.nvim
 [folke/sidekick.nvim]: https://github.com/folke/sidekick.nvim

@@ -69,8 +69,7 @@ local load = pack.once(function()
 		'SupermavenSuggestion'
 end)
 
--- NOTE: Conflict: ai.copilot, ai.codeium and ai.copilot-native set this action
--- too.
+-- NOTE: Conflict: ai.copilot and ai.copilot-native set this action too.
 -- Accept the suggestion as its own undo step.
 function blink.actions.ai_accept()
 	if not package.loaded['supermaven-nvim'] then

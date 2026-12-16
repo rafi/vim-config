@@ -78,7 +78,7 @@ require('rafi.util.lualine').add(
 	2
 )
 
--- NOTE: Conflict: ai.copilot, ai.codeium and ai.supermaven set this action too.
+-- NOTE: Conflict: ai.copilot and ai.supermaven set this action too.
 -- Accept inline suggestions or next edits.
 function blink.actions.ai_accept()
 	return vim.lsp.inline_completion.get()

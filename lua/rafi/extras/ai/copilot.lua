@@ -66,8 +66,7 @@ local load = pack.once(function()
 	})
 end)
 
--- NOTE: Conflict: ai.codeium, ai.supermaven and ai.copilot-native set this
--- action too.
+-- NOTE: Conflict: ai.supermaven and ai.copilot-native set this action too.
 -- Accept the suggestion as its own undo step.
 function blink.actions.ai_accept()
 	if not package.loaded['copilot'] then
