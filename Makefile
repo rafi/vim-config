@@ -68,9 +68,13 @@ check:
 		$(info OK),\
 		$(error   .. You need Neovim 0.12 or newer))
 
+# Run against another binary to check the oldest supported Neovim, e.g.
+# `make test NVIM=~/nvim-0.12/bin/nvim`.
+NVIM ?= nvim
+
 .PHONY: test
 test:
-	nvim -l tests/minit.lua --minitest $(SPEC)
+	$(NVIM) -l tests/minit.lua --minitest $(SPEC)
 
 IMAGE ?= alpine-sdk:nvim
 
