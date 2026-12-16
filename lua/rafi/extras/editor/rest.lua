@@ -1,18 +1,13 @@
 -- Fast Neovim http client written in Lua
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/rest-nvim/rest.nvim' })
 	require('rest-nvim').setup({ request = { skip_ssl_verification = true } })
 	-- rest.nvim defines `:Rest` in its ftplugin/http.lua, which missed the
 	-- FileType event that triggered this load, so re-fire it.
 	pack.refire_filetype('filetypeplugin')
-end
+end)
 
 pack.on_filetype('http', load)
 

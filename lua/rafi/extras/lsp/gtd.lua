@@ -1,12 +1,7 @@
 -- LSP's go-to definition or file, with findup/walk fallbacks (nvim-gtd)
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/hrsh7th/nvim-gtd' })
 	require('gtd').setup({
 		sources = {
@@ -25,7 +20,7 @@ local function load()
 			{ name = 'lsp_definition' },
 		},
 	})
-end
+end)
 
 pack.on_event('BufReadPre,BufNewFile', load)
 

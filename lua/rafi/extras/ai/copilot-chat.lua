@@ -9,12 +9,7 @@ require('rafi.util.mini').on_which_key(function()
 	})
 end)
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		'https://github.com/nvim-lua/plenary.nvim',
 		{
@@ -46,7 +41,7 @@ local function load()
 			width = 0.4,
 		},
 	})
-end
+end)
 
 -- Load the plugin on first use of its commands.
 pack.command({

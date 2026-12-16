@@ -2,6 +2,7 @@
 -- Loads on :Neotree, its keys, or when Neovim starts on a directory.
 -- Derived from LazyVim (Apache-2.0), modified for this config:
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/editor/neo-tree.lua
+local pack = require('rafi.pack')
 
 local has_git = vim.fn.executable('git') == 1
 
@@ -289,12 +290,7 @@ local opts = {
 
 -- Adds neo-tree and its dependencies, then runs setup. Also wires LSP-aware
 -- renames (Snacks.rename) and refreshes git status after lazygit closes.
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load, loaded = pack.once(function()
 	vim.pack.add({
 		'https://github.com/nvim-lua/plenary.nvim',
 		'https://github.com/MunifTanjim/nui.nvim',
@@ -325,7 +321,7 @@ local function load()
 			end
 		end,
 	})
-end
+end)
 
 -- Neovim started on a directory: load neo-tree so it hijacks that buffer.
 -- Deferred to BufEnter because cwd isn't set up properly before that.
@@ -337,7 +333,7 @@ vim.api.nvim_create_autocmd('BufEnter', {
 	desc = 'Start Neo-tree with directory',
 	once = true,
 	callback = function()
-		if not loaded then
+		if not loaded() then
 			local stats = vim.uv.fs_stat(vim.fn.argv(0) --[[@as string]])
 			if stats and stats.type == 'directory' then
 				load()
@@ -347,7 +343,7 @@ vim.api.nvim_create_autocmd('BufEnter', {
 })
 
 -- Stub replaced by the real :Neotree command during setup.
-require('rafi.pack').command('Neotree', load, {
+pack.command('Neotree', load, {
 	desc = 'Neo-tree file explorer',
 	bang = true,
 	complete = true,

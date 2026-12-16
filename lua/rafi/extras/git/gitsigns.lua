@@ -47,12 +47,7 @@ local function on_attach(buffer)
 	-- stylua: ignore end
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- Its plugin/ calls setup() with defaults, then ours re-applies options.
 	vim.pack.add({ 'https://github.com/lewis6991/gitsigns.nvim' })
 	-- stylua: ignore
@@ -96,7 +91,7 @@ local function load()
 			end,
 		}):map('<leader>uG')
 	end
-end
+end)
 
 pack.on_event('BufReadPost,BufNewFile', load)
 

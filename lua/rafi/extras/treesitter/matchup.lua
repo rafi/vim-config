@@ -1,12 +1,7 @@
 -- Modern matchit and matchparen
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- Options are read by plugin/, set them first.
 	vim.g.matchup_matchparen_offscreen = vim.empty_dict()
 	-- Its plugin/ runs `au! matchparen` to disable the builtin, which is now
@@ -16,7 +11,7 @@ local function load()
 	vim.pack.add({ 'https://github.com/andymass/vim-matchup' })
 	-- plugin/ only attaches on FileType, init buffers already open.
 	pack.refire_filetype('matchup_filetype')
-end
+end)
 
 pack.on_event('BufReadPre,BufNewFile', load)
 pack.later(load)

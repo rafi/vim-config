@@ -15,12 +15,7 @@ local function bufdelete(n)
 	end
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/akinsho/bufferline.nvim' })
 	local icons = require('rafi.util.icons')
 	require('bufferline').setup({
@@ -83,7 +78,7 @@ local function load()
 			end)
 		end,
 	})
-end
+end)
 
 pack.later(load)
 

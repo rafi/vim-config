@@ -1,12 +1,7 @@
 -- Pretty window for navigating LSP locations
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- Sources plugin/glance.lua, which creates the :Glance command.
 	vim.pack.add({ 'https://github.com/dnlhc/glance.nvim' })
 	local glance = require('glance')
@@ -32,7 +27,7 @@ local function load()
 			},
 		},
 	})
-end
+end)
 
 pack.later(load)
 

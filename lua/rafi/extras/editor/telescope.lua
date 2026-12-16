@@ -102,7 +102,7 @@ local function plugin_directories(opts)
 			},
 			prompt_title = '[ Plugins ]',
 			finder = require('telescope.finders').new_table({
-				results = require('rafi.pack').list(),
+				results = pack.list(),
 				---@param plugin vim.pack.PlugData
 				entry_maker = function(plugin)
 					return {
@@ -483,12 +483,7 @@ elseif type(vim.g.thesaurus) == 'table' and vim.g.thesaurus.picker == nil then
 		vim.tbl_extend('force', vim.g.thesaurus, { picker = 'telescope' })
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		'https://github.com/nvim-lua/plenary.nvim',
 		'https://github.com/nvim-telescope/telescope.nvim',
@@ -532,7 +527,7 @@ local function load()
 			)
 		end
 	end
-end
+end)
 
 -- Generic pick names map to telescope builtins. Pickers opened away from
 -- cwd get <a-c> to reopen the same search from cwd.

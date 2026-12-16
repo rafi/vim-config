@@ -3,12 +3,7 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/editor/outline.lua
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/hedyhli/outline.nvim' })
 	local icons = require('rafi.util.icons')
 	local defaults = require('outline.config').defaults
@@ -30,7 +25,7 @@ local function load()
 	end
 	-- Setup creates the :Outline* commands, replacing the stubs below.
 	require('outline').setup(opts)
-end
+end)
 
 pack.later(load)
 

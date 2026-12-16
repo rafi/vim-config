@@ -107,14 +107,8 @@ local function set_keymaps(buf)
 	end)
 end
 
-local loaded = false
-
 -- Load nvim-jdtls and attach it to every java buffer on FileType.
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/mfussenegger/nvim-jdtls' })
 
 	local group = vim.api.nvim_create_augroup('rafi.lang.java', {})
@@ -139,6 +133,6 @@ local function load()
 	-- No direct attach for the triggering buffer: mini.misc re-sources the
 	-- ftplugin of open java buffers after this loader returns, which fires
 	-- FileType again and runs the autocmd above.
-end
+end)
 
 pack.on_filetype('java', load)

@@ -2,12 +2,7 @@
 local pack = require('rafi.pack')
 
 -- Memoized, so the keys work even before the first FileType event.
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/tomasky/bookmarks.nvim' })
 	require('bookmarks').setup({
 		save_file = vim.fn.stdpath('state') .. '/bookmarks.json',
@@ -18,7 +13,7 @@ local function load()
 			['@n'] = ' ',
 		},
 	})
-end
+end)
 
 pack.on_event('FileType', function()
 	-- Setup only attaches the current buffer, so also refresh the buffer

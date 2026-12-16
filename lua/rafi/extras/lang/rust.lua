@@ -73,14 +73,8 @@ end)
 
 vim.pack.add({ 'https://github.com/mrcjkb/rustaceanvim' })
 
-local crates_loaded = false
-
 -- Load crates.nvim and run it for the Cargo.toml buffer that triggered it.
-local function load_crates()
-	if crates_loaded then
-		return
-	end
-	crates_loaded = true
+local load_crates = pack.once(function()
 	vim.pack.add({ 'https://github.com/Saecki/crates.nvim' })
 	require('crates').setup({
 		completion = { crates = { enabled = true } },
@@ -91,6 +85,6 @@ local function load_crates()
 			hover = true,
 		},
 	})
-end
+end)
 
 pack.on_event('BufRead~Cargo.toml', load_crates)

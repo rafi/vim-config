@@ -1,10 +1,11 @@
 -- Interactive database client
+local pack = require('rafi.pack')
 
 -- Fetch the dbee backend binary (with curl, wget, bitsadmin or go) on
 -- install and update, or at startup when stdpath('data')/dbee/bin/dbee is
 -- missing. Registered at startup, so updates before first use still install.
 -- nui goes first: dbee's plugin/ requires its UI, which needs nui.
-require('rafi.pack').build('nvim-dbee', {
+pack.build('nvim-dbee', {
 	deps = { 'nui.nvim' },
 	build = function()
 		require('dbee').install()
@@ -15,18 +16,13 @@ require('rafi.pack').build('nvim-dbee', {
 	end,
 })
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		'https://github.com/MunifTanjim/nui.nvim',
 		'https://github.com/kndndrj/nvim-dbee',
 	})
 	require('dbee').setup()
-end
+end)
 
 -- stylua: ignore start
 vim.keymap.set('n', '<leader>cb', function() load() require('dbee').toggle() end, { desc = 'DBee' })

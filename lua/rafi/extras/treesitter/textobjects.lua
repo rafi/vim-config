@@ -41,12 +41,7 @@ local function attach(buf)
 	end
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		{
 			src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects',
@@ -68,7 +63,7 @@ local function load()
 			attach(buf)
 		end
 	end
-end
+end)
 
 pack.on_event('BufReadPost,BufNewFile', load)
 pack.later(load)

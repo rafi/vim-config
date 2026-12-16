@@ -3,12 +3,7 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/util/octo.lua
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		'https://github.com/nvim-lua/plenary.nvim',
 		'https://github.com/pwntester/octo.nvim',
@@ -19,7 +14,7 @@ local function load()
 		default_merge_method = 'squash',
 		picker = 'snacks',
 	})
-end
+end)
 
 -- Octo buffers are markdown for treesitter.
 vim.treesitter.language.register('markdown', 'octo')

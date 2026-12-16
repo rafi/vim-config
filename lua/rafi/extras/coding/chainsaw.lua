@@ -1,13 +1,10 @@
 -- Create log statements on the fly
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local pack = require('rafi.pack')
+
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/chrisgrieser/nvim-chainsaw' })
 	require('chainsaw').setup()
-end
+end)
 
 -- NOTE: Conflict: coding.chainsaw wins over coding.debugprint's g?v/g?p
 -- when both are enabled. These maps exist when the file loads, and

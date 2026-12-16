@@ -21,12 +21,7 @@ require('rafi.util.lang').add({
 	},
 })
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/linux-cultist/venv-selector.nvim' })
 	require('venv-selector').setup({
 		options = {
@@ -37,7 +32,7 @@ local function load()
 	-- Setup restores cached venvs on FileType, attach buffers already open.
 	pack.refire_filetype('VenvSelectorCachedVenv')
 	pack.refire_filetype('VenvSelectorUvDetect')
-end
+end)
 
 -- Load the cached venv automatically in Python files.
 pack.on_filetype('python', load)

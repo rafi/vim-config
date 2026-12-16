@@ -167,12 +167,7 @@ local function select_opts(fzf_o, items)
 	})
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/ibhagwan/fzf-lua' })
 
 	local opts = fzf_opts()
@@ -195,7 +190,7 @@ local function load()
 		opts[1] = nil
 	end
 	require('fzf-lua').setup(opts)
-end
+end)
 
 -- Generic pick names mapped to fzf-lua functions.
 pick.register({

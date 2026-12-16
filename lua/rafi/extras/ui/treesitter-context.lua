@@ -3,15 +3,10 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/ui/treesitter-context.lua
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load, loaded = pack.once(function()
 	vim.pack.add({ 'https://github.com/nvim-treesitter/nvim-treesitter-context' })
 	require('treesitter-context').setup({ mode = 'cursor', max_lines = 3 })
-end
+end)
 
 pack.on_event('BufReadPost,BufNewFile', load)
 
@@ -19,7 +14,7 @@ Snacks.toggle({
 	name = 'Treesitter Context',
 	get = function()
 		-- Starts enabled once a buffer is read.
-		return not loaded or require('treesitter-context').enabled()
+		return not loaded() or require('treesitter-context').enabled()
 	end,
 	set = function(state)
 		load()

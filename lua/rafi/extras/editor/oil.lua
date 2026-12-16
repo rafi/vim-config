@@ -1,12 +1,9 @@
 -- File explorer that let's you edit the filesystem like a buffer
 -- Command-only: setup hijacks directory buffers (default_file_explorer), so
 -- it isn't loaded until :Oil is first used.
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local pack = require('rafi.pack')
+
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/stevearc/oil.nvim' })
 	-- Setup creates the :Oil command, replacing the stub below.
 	---@module 'oil'
@@ -20,9 +17,9 @@ local function load()
 			['st'] = { 'actions.select', opts = { tab = true } },
 		},
 	})
-end
+end)
 
-require('rafi.pack').command('Oil', load, {
+pack.command('Oil', load, {
 	desc = 'Open oil file browser on a directory',
 	nargs = '*',
 	complete = 'dir',

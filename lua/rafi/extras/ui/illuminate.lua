@@ -7,12 +7,7 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/editor/illuminate.lua
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- Its `plugin/illuminate.vim` starts a global CursorMoved-driven engine
 	-- (not FileType-scoped), so it needs no buffer re-attach once installed.
 	vim.pack.add({ 'https://github.com/RRethy/vim-illuminate' })
@@ -76,7 +71,7 @@ local function load()
 	-- The FileType event for the triggering buffer already fired before the
 	-- group above existed, so re-fire it.
 	pack.refire_filetype('rafi.illuminate')
-end
+end)
 
 pack.on_event('BufReadPost,BufNewFile', load)
 

@@ -50,18 +50,13 @@ vim.api.nvim_create_autocmd('User', {
 	end,
 })
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/nvim-mini/mini.indentscope' })
 	require('mini.indentscope').setup({
 		-- symbol = '▏',
 		symbol = '│',
 		options = { try_as_border = true },
 	})
-end
+end)
 
 pack.on_event('BufReadPost,BufNewFile', load)

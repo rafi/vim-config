@@ -65,12 +65,7 @@ lualine.add('lualine_x', {
 	end,
 }, 2)
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/folke/sidekick.nvim' })
 	require('sidekick').setup({})
 
@@ -107,7 +102,7 @@ local function load()
 			},
 		},
 	})
-end
+end)
 
 -- Load after startup so suggestions and status work before any key.
 pack.later(load)

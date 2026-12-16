@@ -9,15 +9,10 @@ require('rafi.util.mini').on_which_key(function()
 	})
 end)
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/coder/claudecode.nvim' })
 	require('claudecode').setup({})
-end
+end)
 
 -- setup() defines these, and starts the local server Claude connects to.
 pack.command({

@@ -1,10 +1,7 @@
 -- Show git blame annotations inline, or in a scrollable window
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local pack = require('rafi.pack')
+
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/FabijanZulj/blame.nvim' })
 	-- Setup creates the real :BlameToggle command, replacing the stub below.
 	require('blame').setup({
@@ -19,9 +16,9 @@ local function load()
 			close = { '<Esc>', 'q' },
 		},
 	})
-end
+end)
 
-require('rafi.pack').command('BlameToggle', load, { desc = 'Toggle Git blame' })
+pack.command('BlameToggle', load, { desc = 'Toggle Git blame' })
 
 -- stylua: ignore start
 vim.keymap.set('n', '<leader>gb', '<cmd>BlameToggle virtual<CR>', { desc = 'Git blame' })

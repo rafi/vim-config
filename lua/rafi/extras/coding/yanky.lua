@@ -3,12 +3,7 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/coding/yanky.lua
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load, loaded = pack.once(function()
 	vim.pack.add({ 'https://github.com/gbprod/yanky.nvim' })
 	require('yanky').setup({
 		system_clipboard = {
@@ -16,7 +11,7 @@ local function load()
 		},
 		highlight = { timer = 150 },
 	})
-end
+end)
 
 -- Yank history picker in snacks. Selecting an entry puts it after the
 -- cursor.
@@ -73,7 +68,7 @@ pack.command({ 'YankyRingHistory', 'YankyClearHistory' }, load, {
 ---@param mode? string|string[]
 local function map(lhs, plug, desc, mode)
 	vim.keymap.set(mode or 'n', lhs, function()
-		if loaded then
+		if loaded() then
 			return plug
 		end
 		local prefix = (vim.v.register ~= '"' and '"' .. vim.v.register or '')
@@ -113,8 +108,4 @@ local function apply()
 end
 
 apply()
-vim.api.nvim_create_autocmd('User', {
-	pattern = 'RafiKeymaps',
-	once = true,
-	callback = apply,
-})
+pack.on_keymaps(apply)

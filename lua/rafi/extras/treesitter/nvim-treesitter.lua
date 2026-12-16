@@ -145,12 +145,7 @@ local function attach(ev)
 	end
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		{
 			src = 'https://github.com/nvim-treesitter/nvim-treesitter',
@@ -183,7 +178,7 @@ local function load()
 		callback = attach,
 	})
 	pack.refire_filetype('rafi.treesitter')
-end
+end)
 
 pack.on_event('BufReadPre,BufNewFile', load)
 pack.later(load)

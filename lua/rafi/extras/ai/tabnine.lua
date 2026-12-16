@@ -51,12 +51,7 @@ pack.build('cmp-tabnine', {
 	end,
 })
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		'https://github.com/saghen/blink.compat',
 		'https://github.com/tzachar/cmp-tabnine',
@@ -66,6 +61,6 @@ local function load()
 		max_num_results = 3,
 		sort = true,
 	})
-end
+end)
 
 pack.on_event('InsertEnter', load)

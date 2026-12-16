@@ -1,20 +1,16 @@
 -- GitHub code review inside Neovim (gh.nvim, needs the `gh` CLI)
 -- Derived from LazyVim (Apache-2.0), modified for this config:
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/util/gh.lua
+local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		'https://github.com/ldelossa/litee.nvim',
 		'https://github.com/ldelossa/gh.nvim',
 	})
 	require('litee.lib').setup()
 	require('litee.gh').setup({})
-end
+end)
 
 -- Commands come from setup(), so keys load the plugin first.
 local function map(lhs, cmd, desc)

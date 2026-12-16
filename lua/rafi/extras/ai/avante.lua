@@ -47,13 +47,7 @@ pack.build('avante.nvim', {
 	end,
 })
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
-
+local load = pack.once(function()
 	-- Let render-markdown (lang.markdown) render Avante buffers too.
 	local markdown = pack.has('render-markdown.nvim')
 	if markdown then
@@ -107,7 +101,7 @@ local function load()
 			auto_set_keymaps = false,
 		},
 	})
-end
+end)
 
 -- Only in avante's prompt buffer, which exists once avante loaded.
 require('rafi.util.blink').add_source(

@@ -6,15 +6,10 @@ local pack = require('rafi.pack')
 -- Read by the plugin on first use, no setup() needed.
 vim.g.grug_far = { headerMaxWidth = 80 }
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- Sources plugin/grug-far.lua, which creates :GrugFar and :GrugFarWithin.
 	vim.pack.add({ 'https://github.com/MagicDuck/grug-far.nvim' })
-end
+end)
 
 pack.later(load)
 

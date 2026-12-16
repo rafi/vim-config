@@ -6,12 +6,7 @@ local pack = require('rafi.pack')
 ---@type { get: fun(): string, has: fun(): boolean }?
 local symbols
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/folke/trouble.nvim' })
 	local trouble = require('trouble')
 	-- Setup creates the :Trouble command, replacing the stub below.
@@ -32,7 +27,7 @@ local function load()
 		format = '{kind_icon}{symbol.name:Normal}',
 		hl_group = 'lualine_c_normal',
 	})
-end
+end)
 
 -- Show code structure in statusline.
 -- Allow it to be overridden for some buffer types (see autocmds).

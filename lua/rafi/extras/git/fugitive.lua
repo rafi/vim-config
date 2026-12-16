@@ -1,26 +1,19 @@
 -- Git client (vim-fugitive) and commit browser (gv.vim)
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local pack = require('rafi.pack')
+
+local load = pack.once(function()
 	-- Neither plugin has a Lua setup(): loading them sources their own
 	-- Vimscript plugin/ commands, replacing the stubs below.
 	vim.pack.add({
 		'https://github.com/tpope/vim-fugitive',
 		'https://github.com/junegunn/gv.vim',
 	})
-end
+end)
 
 ---@param name string
 ---@param desc string
 local function stub(name, desc)
-	require('rafi.pack').command(
-		name,
-		load,
-		{ bang = true, range = true, desc = desc }
-	)
+	pack.command(name, load, { bang = true, range = true, desc = desc })
 end
 
 stub('G', 'Fugitive status')

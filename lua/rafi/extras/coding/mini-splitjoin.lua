@@ -1,17 +1,12 @@
 -- Split and join arguments
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/nvim-mini/mini.splitjoin' })
 	require('mini.splitjoin').setup({
 		mappings = { toggle = '' },
 	})
-end
+end)
 
 pack.later(load)
 

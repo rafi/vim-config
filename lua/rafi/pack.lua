@@ -59,6 +59,40 @@ function M.on_filetype(filetypes, f)
 	misc.safely('filetype:' .. filetypes, f)
 end
 
+---Wrap a plugin loader shared by keys, commands and events, so only its
+---first call runs. It counts as loaded before `f` runs, so a loader that
+---errors isn't retried on every key. The second return value reports
+---that, for expr maps that must not load the plugin themselves.
+---@param f fun(...)
+---@return fun(...) load
+---@return fun(): boolean loaded
+function M.once(f)
+	local done = false
+	return function(...)
+		if done then
+			return
+		end
+		done = true
+		f(...)
+	end, function()
+		return done
+	end
+end
+
+---Run `f` once core keymaps are set (`User RafiKeymaps`, on `later`), for
+---maps that must win over rafi.config.keymaps. lua/config/keymaps.lua runs
+---after, so a user map still wins.
+---@param f fun()
+function M.on_keymaps(f)
+	vim.api.nvim_create_autocmd('User', {
+		pattern = 'RafiKeymaps',
+		once = true,
+		callback = function()
+			f()
+		end,
+	})
+end
+
 ---Re-fire FileType for loaded buffers, only for autocmds in `group`. For
 ---plugins that attach on FileType but load after it already fired.
 ---@param group string

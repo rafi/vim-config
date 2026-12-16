@@ -51,12 +51,7 @@ if vim.g.ai_cmp then
 	})
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- blink.compat is only used as a completion source (vim.g.ai_cmp).
 	vim.pack.add({
 		'https://github.com/supermaven-inc/supermaven-nvim',
@@ -72,7 +67,7 @@ local function load()
 	})
 	require('supermaven-nvim.completion_preview').suggestion_group =
 		'SupermavenSuggestion'
-end
+end)
 
 -- NOTE: Conflict: ai.copilot, ai.codeium and ai.copilot-native set this action
 -- too.

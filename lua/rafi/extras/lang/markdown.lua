@@ -63,12 +63,7 @@ end)
 -- mdkite.nvim
 -------------------------------------------------------------------------------
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		-- Its plugin/ file requires the core eagerly.
 		'https://github.com/selimacerbas/kitehost.nvim',
@@ -79,7 +74,7 @@ local function load()
 		debounce_ms = 300,
 		filetypes = { 'rmd' }, -- Previewed whole, like markdown
 	})
-end
+end)
 
 -- Stubs until the plugins define the real commands, which complete their
 -- subcommands (MdKite: start, stop, refresh, toggle). KiteHost is the

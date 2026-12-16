@@ -1,11 +1,9 @@
 -- Highlight words quickly
-local loaded = false
-local function load()
-	if not loaded then
-		loaded = true
-		vim.pack.add({ 'https://github.com/t9md/vim-quickhl' })
-	end
-end
+local pack = require('rafi.pack')
+
+local load = pack.once(function()
+	vim.pack.add({ 'https://github.com/t9md/vim-quickhl' })
+end)
 
 -- The <Plug> maps only exist once the plugin is sourced, so load it first
 -- and then feed the <Plug> map (still in visual mode for 'x').

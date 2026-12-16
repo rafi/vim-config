@@ -3,16 +3,11 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/util/project.lua
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/ahmedkhalf/project.nvim' })
 	-- Manual mode. Add projects with :ProjectRoot or :AddProject.
 	require('project_nvim').setup({ manual_mode = true })
-end
+end)
 
 pack.later(load)
 

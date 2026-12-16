@@ -1,12 +1,7 @@
 -- Interacting with and manipulating marks
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/chentoast/marks.nvim' })
 	require('marks').setup({
 		sign_priority = { lower = 10, upper = 15, builtin = 8, bookmark = 20 },
@@ -18,7 +13,7 @@ local function load()
 	-- Its own `Marks_autocmds` (BufEnter/BufDelete) and refresh timer attach
 	-- to the current buffer as soon as it's active. So no FileType re-fire
 	-- is needed for buffers already open.
-end
+end)
 
 pack.on_event('FileType', load)
 

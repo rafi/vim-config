@@ -72,10 +72,10 @@ dashboard.section.buttons.val = {
 	button('q', ' ' .. ' Quit',            '<cmd> qa <CR>'),
 	{ type = 'padding', val = 1 },
 }
-for _, button in ipairs(dashboard.section.buttons.val) do
-	if button.on_press then
-		button.opts.hl = 'AlphaButtons'
-		button.opts.hl_shortcut = 'AlphaShortcut'
+for _, button_item in ipairs(dashboard.section.buttons.val) do
+	if button_item.on_press then
+		button_item.opts.hl = 'AlphaButtons'
+		button_item.opts.hl_shortcut = 'AlphaShortcut'
 	end
 end
 dashboard.section.header.opts.hl = 'AlphaHeader'

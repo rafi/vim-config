@@ -1,12 +1,7 @@
 -- Window with buffer text overview, scrollbar and highlights
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load, loaded = pack.once(function()
 	vim.pack.add({ 'https://github.com/nvim-mini/mini.map' })
 	require('mini.map').setup({
 		-- See: `:h MiniMap.gen_integration`
@@ -27,14 +22,15 @@ local function load()
 		},
 	})
 	MiniMap.open()
-end
+end)
 
 pack.on_event('BufReadPost,BufNewFile', load)
 
 -- The first press only loads, since loading opens the map.
 vim.keymap.set('n', '<Leader>mn', function()
-	if not loaded then
-		return load()
+	if not loaded() then
+		load()
+		return
 	end
 	MiniMap.toggle()
 end, { desc = 'Mini map' })

@@ -1,12 +1,7 @@
 -- Improved diagnostics and location/quickfix list windows
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/stevearc/quicker.nvim' })
 	---@module "quicker"
 	---@type quicker.SetupOptions
@@ -28,7 +23,7 @@ local function load()
 	-- Its `quicker` FileType-qf autocmd only attaches buffers opened after
 	-- `setup()`, so re-fire it for buffers already open.
 	pack.refire_filetype('quicker')
-end
+end)
 
 pack.on_filetype('qf', load)
 pack.on_event('QuickFixCmdPost', load)

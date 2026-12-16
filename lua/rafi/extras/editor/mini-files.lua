@@ -1,6 +1,8 @@
 -- Column-based file explorer (mini.files)
 -- Derived from LazyVim (Apache-2.0), modified for this config:
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/editor/mini-files.lua
+local pack = require('rafi.pack')
+
 local opts = {
 	windows = {
 		preview = true,
@@ -159,16 +161,11 @@ local function setup_buffer_maps()
 	})
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/nvim-mini/mini.files' })
 	require('mini.files').setup(opts)
 	setup_buffer_maps()
-end
+end)
 
 vim.keymap.set('n', '<leader>fm', function()
 	load()

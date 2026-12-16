@@ -1,12 +1,8 @@
 -- Flexible symbol navigation (LSP, treesitter, ctags, diagnostics)
 -- Setup eagerly requires several modules, so it runs on first use.
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local pack = require('rafi.pack')
 
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/bassamsdata/namu.nvim' })
 	require('namu').setup({
 		namu_symbols = {
@@ -20,9 +16,9 @@ local function load()
 			},
 		},
 	})
-end
+end)
 
-require('rafi.pack').command('Namu', load, {
+pack.command('Namu', load, {
 	nargs = '+',
 	desc = 'Namu plugin command with subcommands',
 	complete = true,

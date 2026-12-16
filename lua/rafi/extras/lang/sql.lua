@@ -49,29 +49,19 @@ vim.g.db_ui_use_nvim_notify = true
 -- you write. Use the default keymap <leader>S to run it.
 vim.g.db_ui_execute_on_save = false
 
-local db_loaded = false
-local function load_db()
-	if db_loaded then
-		return
-	end
-	db_loaded = true
+local load_db = pack.once(function()
 	vim.pack.add({
 		'https://github.com/tpope/vim-dadbod',
 		'https://github.com/kristijanhusak/vim-dadbod-completion',
 	})
-end
+end)
 
-local ui_loaded = false
-local function load_ui()
-	if ui_loaded then
-		return
-	end
-	ui_loaded = true
+local load_ui = pack.once(function()
 	vim.pack.add({
 		'https://github.com/tpope/vim-dadbod',
 		'https://github.com/kristijanhusak/vim-dadbod-ui',
 	})
-end
+end)
 
 -- Load on SQL files so the dadbod completion source is available.
 pack.on_filetype(table.concat(sql_ft, ','), load_db)

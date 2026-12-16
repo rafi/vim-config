@@ -40,12 +40,7 @@ require('rafi.util.lualine').add(
 	2
 )
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- blink-copilot is only used as a completion source (vim.g.ai_cmp).
 	vim.pack.add({
 		'https://github.com/zbirenbaum/copilot.lua',
@@ -69,7 +64,7 @@ local function load()
 			help = true,
 		},
 	})
-end
+end)
 
 -- NOTE: Conflict: ai.codeium, ai.supermaven and ai.copilot-native set this
 -- action too.

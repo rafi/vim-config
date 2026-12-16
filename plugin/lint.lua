@@ -89,12 +89,7 @@ local function lint()
 	end
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/mfussenegger/nvim-lint' })
 	local nvim_lint = require('lint')
 	for name, linter in pairs(opts.linters) do
@@ -122,7 +117,7 @@ local function load()
 	})
 	-- The triggering BufReadPost already fired, lint it now.
 	debounced()
-end
+end)
 
 pack.on_event('BufReadPost,BufNewFile', load)
 

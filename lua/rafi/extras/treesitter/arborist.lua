@@ -12,12 +12,7 @@ if require('rafi.config').enabled('treesitter.nvim-treesitter') then
 	return
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({
 		{ src = 'https://github.com/arborist-ts/arborist.nvim', version = 'dev' },
 	})
@@ -32,7 +27,7 @@ local function load()
 	})
 	-- Setup only attaches on FileType, enable buffers already open.
 	pack.refire_filetype('arborist')
-end
+end)
 
 pack.on_event('BufReadPre,BufNewFile', load)
 pack.later(load)

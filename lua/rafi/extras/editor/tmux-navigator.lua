@@ -1,4 +1,5 @@
 -- Seamless navigation between tmux panes and vim splits
+local pack = require('rafi.pack')
 
 if not vim.env.TMUX or vim.uv.os_uname().sysname == 'Windows_NT' then
 	return
@@ -20,8 +21,4 @@ end
 map()
 -- rafi.config.keymaps sets its own <C-h/j/k/l> window maps after startup,
 -- re-apply after.
-vim.api.nvim_create_autocmd('User', {
-	pattern = 'RafiKeymaps',
-	once = true,
-	callback = map,
-})
+pack.on_keymaps(map)

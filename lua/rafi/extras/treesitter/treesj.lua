@@ -1,18 +1,13 @@
 -- Split and join blocks of code, using Tree-sitter
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/Wansmer/treesj' })
 	-- Setup creates the real :TSJJoin/:TSJSplit commands, replacing the
 	-- stubs below. use_default_keymaps=false: its defaults are global
 	-- <Space>s/<Space>m/<Space>j, clobbering the <leader>s/<leader>m groups.
 	require('treesj').setup({ use_default_keymaps = false })
-end
+end)
 
 pack.command('TSJJoin', load, { desc = 'Join Tree-sitter node' })
 pack.command('TSJSplit', load, { desc = 'Split Tree-sitter node' })

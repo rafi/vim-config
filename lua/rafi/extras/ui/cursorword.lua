@@ -5,12 +5,7 @@ local pack = require('rafi.pack')
 -- the FileType autocmd below opts specific filetypes back in per-buffer.
 vim.g.cursorword = 0
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/itchyny/vim-cursorword' })
 
 	local augroup = vim.api.nvim_create_augroup('rafi.cursorword', {})
@@ -53,6 +48,6 @@ local function load()
 	-- group above existed, so re-fire it for that buffer (and any other
 	-- already-open buffer of a matching filetype).
 	pack.refire_filetype('rafi.cursorword')
-end
+end)
 
 pack.on_event('FileType', load)

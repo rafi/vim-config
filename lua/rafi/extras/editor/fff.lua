@@ -75,16 +75,11 @@ if type(opts) == 'table' then
 	vim.g.fff = opts
 end
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- Its plugin/ only defines the :FFF* commands. With lazy_sync (default)
 	-- indexing starts on the first picker.
 	vim.pack.add({ 'https://github.com/dmtrKovalenko/fff' })
-end
+end)
 
 pack.later(load)
 

@@ -3,12 +3,7 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/editor.lua
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- Sources plugin/which-key.lua, whose auto-setup timer is skipped
 	-- once setup below has run.
 	vim.pack.add({ 'https://github.com/folke/which-key.nvim' })
@@ -81,7 +76,7 @@ local function load()
 		'User',
 		{ pattern = 'WhichKeyLoaded', modeline = false }
 	)
-end
+end)
 
 pack.later(load)
 

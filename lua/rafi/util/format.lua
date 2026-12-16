@@ -41,14 +41,8 @@ M.opts = {
 	},
 }
 
-local loaded = false
-
 ---Add and setup conform.nvim, once.
-function M.load()
-	if loaded then
-		return
-	end
-	loaded = true
+M.load = require('rafi.pack').once(function()
 	vim.pack.add({ 'https://github.com/stevearc/conform.nvim' })
 	M.opts.formatters_by_ft = vim.tbl_extend(
 		'force',
@@ -56,7 +50,7 @@ function M.load()
 		require('rafi.util.lang').formatters_by_ft
 	)
 	require('conform').setup(M.opts)
-end
+end)
 
 function M.formatexpr()
 	M.load()

@@ -4,12 +4,7 @@
 local pack = require('rafi.pack')
 
 -- NOTE: Conflict: git.gitsigns also draws signs. Enable only one.
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/nvim-mini/mini.diff' })
 	require('mini.diff').setup({
 		view = {
@@ -37,19 +32,15 @@ local function load()
 			end,
 		}):map('<leader>uG')
 	end
-end
+end)
 
 pack.on_event('BufReadPost,BufNewFile', load)
 
 -- NOTE: Conflict: mini.diff wins over core snacks `<leader>go` (Git Browse).
 -- Set on RafiKeymaps because core keymaps load later.
-vim.api.nvim_create_autocmd('User', {
-	pattern = 'RafiKeymaps',
-	once = true,
-	callback = function()
-		vim.keymap.set('n', '<leader>go', function()
-			load()
-			require('mini.diff').toggle_overlay(0)
-		end, { desc = 'Toggle mini.diff overlay' })
-	end,
-})
+pack.on_keymaps(function()
+	vim.keymap.set('n', '<leader>go', function()
+		load()
+		require('mini.diff').toggle_overlay(0)
+	end, { desc = 'Toggle mini.diff overlay' })
+end)

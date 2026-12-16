@@ -9,28 +9,19 @@ local pack = require('rafi.pack')
 
 -- NOTE: Conflict: mini.animate wins over core's <leader>ua when enabled.
 -- Re-applied after core keymaps. lua/config/keymaps.lua can still override.
-vim.api.nvim_create_autocmd('User', {
-	pattern = 'RafiKeymaps',
-	once = true,
-	callback = function()
-		Snacks.toggle({
-			name = 'Mini Animate',
-			get = function()
-				return not vim.g.minianimate_disable
-			end,
-			set = function(state)
-				vim.g.minianimate_disable = not state
-			end,
-		}):map('<leader>ua')
-	end,
-})
+pack.on_keymaps(function()
+	Snacks.toggle({
+		name = 'Mini Animate',
+		get = function()
+			return not vim.g.minianimate_disable
+		end,
+		set = function(state)
+			vim.g.minianimate_disable = not state
+		end,
+	}):map('<leader>ua')
+end)
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/nvim-mini/mini.animate' })
 
 	-- Don't animate scrolling with the mouse.
@@ -73,6 +64,6 @@ local function load()
 			}),
 		},
 	})
-end
+end)
 
 pack.later(load)

@@ -9,18 +9,14 @@ end)
 -- Core keymaps (rafi.config.keymaps) map <localleader>h to Help Pages on
 -- `later`, after this file runs. Re-apply on RafiKeymaps so Visits wins,
 -- while lua/config/keymaps.lua (which runs after) can still override it.
-vim.api.nvim_create_autocmd('User', {
-	pattern = 'RafiKeymaps',
-	once = true,
-	callback = function()
-		vim.keymap.set(
-			'n',
-			'<localleader>h',
-			'<cmd>lua MiniVisits.select_path()<CR>',
-			{ desc = 'Visits' }
-		)
-	end,
-})
+pack.on_keymaps(function()
+	vim.keymap.set(
+		'n',
+		'<localleader>h',
+		'<cmd>lua MiniVisits.select_path()<CR>',
+		{ desc = 'Visits' }
+	)
+end)
 
 -- Harpoon-like marks: files labeled "core" in the current cwd, sorted by
 -- path so the numbered keys and next/prev keep a stable order (the default

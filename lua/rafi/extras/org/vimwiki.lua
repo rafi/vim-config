@@ -1,4 +1,5 @@
 -- Personal wiki with markdown syntax in ~/notebook (vimwiki)
+local pack = require('rafi.pack')
 
 vim.g.vimwiki_global_ext = 0
 vim.g.vimwiki_use_calendar = 1
@@ -30,22 +31,17 @@ vim.g.vimwiki_list = {
 	},
 }
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	-- Remove the stubs before the plugin defines the real commands. A stub
 	-- that triggered this load already removed itself (rafi.pack.command).
 	for _, name in ipairs({ 'VimwikiIndex', 'VimwikiUISelect' }) do
 		pcall(vim.api.nvim_del_user_command, name)
 	end
 	vim.pack.add({ 'https://github.com/vimwiki/vimwiki' })
-end
+end)
 
 -- Stubs until the plugin's plugin/vimwiki.vim defines the real commands.
-require('rafi.pack').command({ 'VimwikiIndex', 'VimwikiUISelect' }, load)
+pack.command({ 'VimwikiIndex', 'VimwikiUISelect' }, load)
 
 -- NOTE: Conflict: org.telekasten and org.zk also map `<leader>zo`.
 vim.keymap.set('n', '<leader>zo', function()

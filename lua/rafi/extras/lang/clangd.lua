@@ -18,14 +18,8 @@ require('rafi.util.lang').add({
 	},
 })
 
-local loaded = false
-
 -- Load clangd_extensions.nvim and set up its AST icons.
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/dchinmay2/clangd_extensions.nvim' })
 	require('clangd_extensions').setup({
 		-- Floats default to no border, so follow 'winborder' like the rest.
@@ -52,7 +46,7 @@ local function load()
 			},
 		},
 	})
-end
+end)
 
 -- Load on C/C++ files. Its commands don't need an LSP client.
 pack.on_filetype('c,cpp,objc,objcpp', load)

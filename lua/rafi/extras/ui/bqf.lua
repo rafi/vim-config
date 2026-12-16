@@ -1,13 +1,8 @@
 -- Preview and enhanced quickfix window
 local pack = require('rafi.pack')
 
-local loaded = false
 ---@param redetect? boolean Re-fire FileType for open qf buffers
-local function load(redetect)
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function(redetect)
 	vim.pack.add({ 'https://github.com/kevinhwang91/nvim-bqf' })
 	-- Its `after/ftplugin/qf/bqf.vim` calls `bootstrap()`, which only applies
 	-- defaults if `setup()` wasn't already called, so set opts first.
@@ -57,7 +52,7 @@ local function load(redetect)
 			end
 		end
 	end
-end
+end)
 
 pack.on_filetype('qf', load)
 pack.on_event('QuickFixCmdPost', function()

@@ -1,11 +1,8 @@
 -- Obsidian vault notes: links, backlinks, dailies, templates
 -- Command/keys-only: setup is required before its :Obsidian works.
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local pack = require('rafi.pack')
+
+local load = pack.once(function()
 	-- Its plugin/ defines :Obsidian, replacing the stub below.
 	vim.pack.add({ 'https://github.com/obsidian-nvim/obsidian.nvim' })
 	---@module 'obsidian'
@@ -16,9 +13,9 @@ local function load()
 			{ name = 'notebook', path = '~/notebook' },
 		},
 	})
-end
+end)
 
-require('rafi.pack').command('Obsidian', load, {
+pack.command('Obsidian', load, {
 	range = 2, -- same as the real :Obsidian
 	complete = true,
 })

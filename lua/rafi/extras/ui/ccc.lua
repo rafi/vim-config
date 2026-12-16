@@ -1,12 +1,7 @@
 -- Super powerful color picker/colorizer plugin
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
-	end
-	loaded = true
+local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/uga-rosa/ccc.nvim' })
 	require('ccc').setup({
 		highlighter = {
@@ -30,7 +25,7 @@ local function load()
 	-- Its `ccc-highlighter-auto-enable` FileType autocmd only attaches
 	-- buffers opened after `setup()`, so re-fire it for buffers already open.
 	pack.refire_filetype('ccc-highlighter-auto-enable')
-end
+end)
 
 pack.on_event('FileType', load)
 
