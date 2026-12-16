@@ -8,8 +8,8 @@ end
 
 local pack = require('rafi.pack')
 
--- Tools installed by mason, besides LSP servers from mason-lspconfig and
--- tools registered by lua/rafi/extras/lang/<lang>.lua.
+-- Tools installed by mason, besides LSP servers from mason-lspconfig and the
+-- `tools` extras and lua/plugins/ files register with rafi.util.lang.
 local ensure_installed = {
 	'stylua',
 	'shfmt',
@@ -24,9 +24,16 @@ pack.later(function()
 	)
 	mr.refresh(function()
 		for _, tool in ipairs(tools) do
-			local p = mr.get_package(tool)
-			if not p:is_installed() then
-				p:install()
+			if not mr.has_package(tool) then
+				vim.notify(
+					('mason has no package %q, skipping it'):format(tool),
+					vim.log.levels.WARN
+				)
+			else
+				local p = mr.get_package(tool)
+				if not p:is_installed() and not p:is_installing() then
+					p:install()
+				end
 			end
 		end
 	end)

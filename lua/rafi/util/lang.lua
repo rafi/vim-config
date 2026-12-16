@@ -1,9 +1,11 @@
--- Util: language registry, filled by lua/rafi/extras/lang/<lang>.lua files
+-- Util: language registry, filled by extras and lua/plugins/ files
 -- https://github.com/rafi/vim-config
 --
--- Language files register their servers, tools, linters and formatters at
+-- Extras (lang, formatting, linting, grammar and others) and user files
+-- register servers, tools, linters and formatters when they are sourced at
 -- startup. plugin/{conform,lint,lspconfig,mason}.lua read them when their
--- plugins load (always later).
+-- plugins load: lspconfig and lint on the first file read, conform and
+-- mason on `later`.
 
 ---@class rafi.lang.Spec
 ---@field servers? table<string, boolean> Enabled/disabled LSP servers
