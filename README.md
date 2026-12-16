@@ -440,7 +440,7 @@ Extra: `ai.<name>`
 | `codeium`        | [Exafunction/windsurf.nvim] | Codeium completion (run `:Codeium Auth` once to sign in) |
 | `copilot`        | [zbirenbaum/copilot.lua] | GitHub Copilot (run `:Copilot auth` once to sign in) |
 | `copilot-chat`   | [CopilotC-Nvim/CopilotChat.nvim] | Chat with GitHub Copilot |
-| `copilot-native` | Neovim's native inline completion | Copilot language server inline completion (needs Neovim 0.12, `:LspCopilotSignIn`, exclusive with `ai.copilot`) |
+| `copilot-native` | Neovim's native inline completion | Copilot language server inline completion (needs `:LspCopilotSignIn`, exclusive with `ai.copilot`) |
 | `sidekick`       | [folke/sidekick.nvim] | Next edit suggestions with the Copilot LSP server, and AI CLI sessions |
 | `supermaven`     | [supermaven-inc/supermaven-nvim] | Supermaven completion (run `:SupermavenUseFree` or `:SupermavenUsePro`) |
 | `tabnine`        | [tzachar/cmp-tabnine] | Tabnine completion as a blink.cmp source (downloads its binary on install) |

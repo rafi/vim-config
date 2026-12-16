@@ -1,14 +1,7 @@
--- Native Copilot LSP inline completion (needs Neovim >= 0.12, `:LspCopilotSignIn`)
+-- Native Copilot LSP inline completion (`:LspCopilotSignIn`)
 -- Suggestions are shown inline with vim.lsp.inline_completion, never in blink.cmp.
 -- Derived from LazyVim (Apache-2.0), modified for this config:
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/ai/copilot-native.lua
-if vim.fn.has('nvim-0.12') == 0 then
-	vim.notify(
-		'You need Neovim >= 0.12 to use the `ai.copilot-native` extra.',
-		vim.log.levels.ERROR
-	)
-	return
-end
 if require('rafi.config').enabled('ai.copilot') then
 	vim.notify(
 		'Please disable the `ai.copilot` extra to use `ai.copilot-native`',

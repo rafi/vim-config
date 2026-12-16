@@ -30,8 +30,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 		if vim.fn.has('nvim-0.13') == 1 then
 			vim.hl.hl_op()
 		else
-			---@diagnostic disable-next-line: deprecated
-			(vim.hl or vim.highlight).on_yank()
+			vim.hl.on_yank()
 		end
 	end,
 })

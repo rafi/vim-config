@@ -161,9 +161,7 @@ if not vim.g.vscode then
 	vim.opt.ttimeoutlen = 10
 end
 
-if vim.fn.has('nvim-0.11') == 1 then
-	vim.opt.tabclose:append('uselast')
-end
+vim.opt.tabclose:append('uselast')
 
 vim.opt.breakindent = true
 vim.opt.showcmd = false -- Don't show command in status line
