@@ -8,6 +8,8 @@ local M = {}
 
 local plugin_icons = {
 	DiffviewFiles = { ' ' },
+	['codediff-explorer'] = { ' ', 'CodeDiff' },
+	['codediff-history'] = { ' ', 'CodeDiff History' },
 	fugitive = { ' ' },
 	fugitiveblame = { '󰊢', 'Blame' },
 	lazy = { '󰒲 ', 'Lazy.nvim' },

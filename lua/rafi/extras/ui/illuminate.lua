@@ -20,6 +20,8 @@ local load = pack.once(function()
 		under_cursor = false,
 		modes_allowlist = { 'n', 'no', 'nt' },
 		filetypes_denylist = {
+			'codediff-explorer',
+			'codediff-history',
 			'DiffviewFileHistory',
 			'DiffviewFiles',
 			'fugitive',

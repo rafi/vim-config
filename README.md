@@ -649,7 +649,9 @@ Extra: `git.<name>`
 | Name         | Repository     | Description |
 | -------------| -------------- | ---------------------- |
 | `blame`      | [FabijanZulj/blame.nvim] | Show git blame annotations inline, or in a scrollable window |
+| `codediff`   | [esmuellert/codediff.nvim] | Live code review with VSCode style diffs, used by neogit when enabled |
 | `committia`  | [rhysd/committia.vim] | Pleasant editing on Git commit messages (enabled by default) |
+| `diffbandit` | [CoreyKaylor/diffbandit.nvim] | Side-by-side diffs that keep each document's shape and line numbers, used by neogit when enabled |
 | `diffview`   | [sindrets/diffview.nvim] | Tabpage interface for cycling through diffs (enabled by default) |
 | `fugitive`   | [tpope/vim-fugitive] | Git client, including [junegunn/gv.vim] commit browser |
 | `gitsigns`   | [lewis6991/gitsigns.nvim] | Git signs written in pure lua (enabled by default) |
@@ -657,6 +659,8 @@ Extra: `git.<name>`
 
 [FabijanZulj/blame.nvim]: https://github.com/FabijanZulj/blame.nvim
 [tpope/vim-fugitive]: https://github.com/tpope/vim-fugitive
+[esmuellert/codediff.nvim]: https://github.com/esmuellert/codediff.nvim
+[CoreyKaylor/diffbandit.nvim]: https://github.com/CoreyKaylor/diffbandit.nvim
 [junegunn/gv.vim]: https://github.com/junegunn/gv.vim
 [rhysd/committia.vim]: https://github.com/rhysd/committia.vim
 [sindrets/diffview.nvim]: https://github.com/sindrets/diffview.nvim

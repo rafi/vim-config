@@ -5,16 +5,23 @@ end
 
 local pack = require('rafi.pack')
 
-local loaded = false
-local function load()
-	if loaded then
-		return
+local load = pack.once(function()
+	-- Diff viewer integrations, set up by their own files. DiffBandit wins
+	-- when enabled, but neogit can't use it for conflict staging, so codediff
+	-- or diffview is always added too.
+	local config = require('rafi.config')
+	local codediff = config.enabled('git.codediff')
+	local diffbandit = config.enabled('git.diffbandit')
+	if codediff then
+		vim.pack.add({ 'https://github.com/esmuellert/codediff.nvim' })
+	else
+		vim.pack.add({ 'https://github.com/sindrets/diffview.nvim' })
 	end
-	loaded = true
+	if diffbandit then
+		vim.pack.add({ 'https://github.com/CoreyKaylor/diffbandit.nvim' })
+	end
 	vim.pack.add({
 		'https://github.com/nvim-lua/plenary.nvim',
-		-- Integration, set up by its own file.
-		'https://github.com/sindrets/diffview.nvim',
 		'https://github.com/NeogitOrg/neogit',
 	})
 	-- See: https://github.com/NeogitOrg/neogit#configuration
@@ -23,11 +30,16 @@ local function load()
 		disable_context_highlighting = false,
 		disable_commit_confirmation = false,
 		graph_style = 'unicode',
+		diff_viewer = diffbandit and 'diffbandit'
+			or codediff and 'codediff'
+			or 'diffview',
 		integrations = {
-			diffview = true,
+			diffview = not codediff,
+			codediff = codediff,
+			diffbandit = diffbandit,
 		},
 	})
-end
+end)
 
 -- Loads on :Neogit or the keys below.
 pack.command('Neogit', load, { desc = 'Open Neogit' })

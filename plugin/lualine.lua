@@ -292,7 +292,11 @@ local function build_opts()
 						end
 					end,
 					on_click = function()
-						vim.cmd([[DiffviewFileHistory %]])
+						if vim.fn.exists(':DiffviewFileHistory') == 2 then
+							vim.cmd([[DiffviewFileHistory %]])
+						elseif vim.fn.exists(':CodeDiff') == 2 then
+							vim.cmd([[CodeDiff history %]])
+						end
 					end,
 				},
 
