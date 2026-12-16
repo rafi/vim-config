@@ -50,8 +50,6 @@ pack.on_filetype('markdown,norg,rmd,org,codecompanion', function()
 	vim.pack.add({
 		'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 	})
-	-- Setup attaches the current buffer only, attach others already open.
-	pack.refire_filetype('RenderMarkdown')
 	local rm = require('render-markdown')
 	Snacks.toggle({
 		name = 'Render Markdown',

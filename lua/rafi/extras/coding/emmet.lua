@@ -32,7 +32,4 @@ pack.on_filetype(filetypes, function()
 			]])
 		end,
 	})
-	-- The FileType event that triggered this `on_filetype` already fired
-	-- before the autocmd above existed, so re-fire it for that buffer.
-	pack.refire_filetype('rafi.emmet')
 end)

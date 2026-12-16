@@ -43,7 +43,7 @@ local load = pack.once(function(redetect)
 		},
 	})
 	-- nvim-bqf attaches from its qf ftplugin. On the `FileType qf` trigger,
-	-- MiniMisc re-fires FileType itself once this returns. `QuickFixCmdPost`
+	-- rafi.pack re-fires its ftplugin once this returns. `QuickFixCmdPost`
 	-- doesn't, so re-set `filetype` on qf buffers that are already open.
 	if redetect then
 		for _, buf in ipairs(vim.api.nvim_list_bufs()) do

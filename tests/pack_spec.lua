@@ -164,6 +164,209 @@ T['build()']['runs on its own PackChanged install/update only'] = function()
 	H.eq(calls, 1)
 end
 
+T['on_filetype()'] = MiniTest.new_set({
+	hooks = {
+		post_case = function()
+			for _, group in ipairs({ 'rafi.test.old', 'rafi.test.new' }) do
+				pcall(vim.api.nvim_del_augroup_by_name, group)
+			end
+			vim.api.nvim_clear_autocmds({
+				event = 'FileType',
+				pattern = 'rafitestreset',
+			})
+			vim.g.rafi_test_ft = nil
+			vim.cmd('silent! bwipeout!')
+		end,
+	},
+})
+
+---Count FileType runs of `group` for filetype `ft`.
+---@param counts table<string, integer>
+---@param group string
+---@param ft string
+local function count_filetype(counts, group, ft)
+	counts[group] = 0
+	vim.api.nvim_create_autocmd('FileType', {
+		group = vim.api.nvim_create_augroup(group, {}),
+		pattern = ft,
+		callback = function()
+			counts[group] = counts[group] + 1
+		end,
+	})
+end
+
+---Open a buffer of filetype `ft`, wait until the on_filetype loader ran.
+---@param ft string
+---@param loaded fun(): boolean
+local function open_filetype(ft, loaded)
+	vim.cmd('enew')
+	vim.bo.filetype = ft
+	H.eq(vim.wait(1000, loaded, 10), true)
+end
+
+T['on_filetype()']['re-fires only the groups the loader added'] = function()
+	local counts = {}
+	local loaded = false
+	count_filetype(counts, 'rafi.test.old', 'rafitestone')
+	pack.on_filetype('rafitestone', function()
+		count_filetype(counts, 'rafi.test.new', 'rafitestone')
+		loaded = true
+	end)
+	open_filetype('rafitestone', function()
+		return loaded
+	end)
+	H.eq(counts, { ['rafi.test.old'] = 1, ['rafi.test.new'] = 1 })
+end
+
+T['on_filetype()']['re-fires groups a Vimscript loader added'] = function()
+	local loaded = false
+	vim.g.rafi_test_ft = 0
+	pack.on_filetype('rafitestvim', function()
+		vim.cmd([[
+			augroup rafi.test.new
+				autocmd FileType rafitestvim let g:rafi_test_ft += 1
+			augroup END
+		]])
+		loaded = true
+	end)
+	open_filetype('rafitestvim', function()
+		return loaded
+	end)
+	H.eq(vim.g.rafi_test_ft, 1)
+end
+
+T['on_filetype()']['skips groups the loader re-fired itself'] = function()
+	local counts = {}
+	local loaded = false
+	pack.on_filetype('rafitesttwo', function()
+		count_filetype(counts, 'rafi.test.new', 'rafitesttwo')
+		pack.refire_filetype('rafi.test.new')
+		loaded = true
+	end)
+	open_filetype('rafitesttwo', function()
+		return loaded
+	end)
+	H.eq(counts, { ['rafi.test.new'] = 1 })
+end
+
+T['on_filetype()']['re-sets the filetype for autocmds without a group'] = function()
+	local counts = {}
+	local loaded = false
+	vim.g.rafi_test_ft = 0
+	count_filetype(counts, 'rafi.test.old', 'rafitestreset')
+	pack.on_filetype('rafitestreset', function()
+		vim.api.nvim_create_autocmd('FileType', {
+			pattern = 'rafitestreset',
+			callback = function()
+				vim.g.rafi_test_ft = vim.g.rafi_test_ft + 1
+			end,
+		})
+		loaded = true
+	end)
+	open_filetype('rafitestreset', function()
+		return loaded
+	end)
+	H.eq(vim.g.rafi_test_ft, 1)
+	H.eq(counts, { ['rafi.test.old'] = 2 })
+end
+
+T['on_filetype()']['sources ftplugin files of plugins it added'] = function()
+	local dir = vim.fn.tempname()
+	vim.fn.mkdir(dir .. '/ftplugin', 'p')
+	vim.fn.writefile(
+		{ 'let g:rafi_test_ft += 1' },
+		dir .. '/ftplugin/rafitestrtp.vim'
+	)
+	local rtp = vim.o.rtp
+	local counts = {}
+	local loaded = false
+	vim.g.rafi_test_ft = 0
+	count_filetype(counts, 'rafi.test.old', 'rafitestrtp')
+	-- What `filetype plugin on` defines, which the test instance lacks.
+	vim.cmd([[
+		augroup filetypeplugin
+			autocmd FileType rafitestrtp runtime! ftplugin/<amatch>.vim
+		augroup END
+	]])
+	pack.on_filetype('rafitestrtp', function()
+		vim.opt.rtp:append(dir)
+		loaded = true
+	end)
+	local ok, err = pcall(open_filetype, 'rafitestrtp', function()
+		return loaded
+	end)
+	vim.o.rtp = rtp
+	vim.api.nvim_del_augroup_by_name('filetypeplugin')
+	vim.fn.delete(dir, 'rf')
+	assert(ok, err)
+	H.eq(vim.g.rafi_test_ft, 1)
+	H.eq(counts, { ['rafi.test.old'] = 1 })
+end
+
+T['on_filetype()']['redetects buffers when a plugin adds ftdetect'] = function()
+	local dir = vim.fn.tempname()
+	vim.fn.mkdir(dir .. '/ftdetect', 'p')
+	local script = dir .. '/ftdetect/rafitest.vim'
+	vim.fn.writefile({
+		'autocmd BufNewFile,BufRead *.rafitestdet setfiletype rafitestdet',
+	}, script)
+	vim.cmd.edit(vim.fn.fnameescape(dir .. '/a.rafitestdet'))
+	local buf = vim.api.nvim_get_current_buf()
+	H.eq(vim.bo[buf].filetype, '')
+	local rtp = vim.o.rtp
+	local loaded = false
+	pack.on_filetype('rafitestdetect', function()
+		-- Like :packadd, which sources ftdetect/ in the filetypedetect group.
+		vim.opt.rtp:append(dir)
+		vim.cmd.augroup('filetypedetect')
+		vim.cmd.source(vim.fn.fnameescape(script))
+		vim.cmd.augroup('END')
+		loaded = true
+	end)
+	local ok, err = pcall(open_filetype, 'rafitestdetect', function()
+		return loaded
+	end)
+	vim.o.rtp = rtp
+	vim.api.nvim_clear_autocmds({
+		group = 'filetypedetect',
+		pattern = '*.rafitestdet',
+	})
+	vim.fn.delete(dir, 'rf')
+	assert(ok, err)
+	H.eq(vim.bo[buf].filetype, 'rafitestdet')
+end
+
+-- vim.pack waits on the event loop while it installs a plugin, so another
+-- scheduled loader runs inside the first one.
+T['on_filetype()']['runs a loader inside another'] = function()
+	local counts = {}
+	local inner, outer = false, false
+	pack.on_filetype('rafitestouter', function()
+		count_filetype(counts, 'rafi.test.new', 'rafitestouter')
+		vim.wait(1000, function()
+			return inner
+		end, 10)
+		outer = true
+	end)
+	pack.on_filetype('rafitestinner', function()
+		inner = true
+	end)
+	-- Separate buffers, :enew would reuse the empty one.
+	for _, ft in ipairs({ 'rafitestouter', 'rafitestinner' }) do
+		vim.api.nvim_set_current_buf(vim.api.nvim_create_buf(true, false))
+		vim.bo.filetype = ft
+	end
+	H.eq(
+		vim.wait(2000, function()
+			return outer
+		end, 10),
+		true
+	)
+	H.eq(inner, true)
+	H.eq(counts, { ['rafi.test.new'] = 1 })
+	H.eq(notified, {})
+end
+
 T['dev()'] = MiniTest.new_set()
 
 -- A dev/ checkout is loaded like :packadd loads a plugin: on 'runtimepath',
