@@ -11,7 +11,11 @@ local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/MagicDuck/grug-far.nvim' })
 end)
 
-pack.later(load)
+pack.command({ 'GrugFar', 'GrugFarWithin' }, load, {
+	range = true,
+	complete = true,
+	desc = 'Search and Replace',
+})
 
 vim.keymap.set({ 'n', 'x' }, '<leader>sr', function()
 	load()

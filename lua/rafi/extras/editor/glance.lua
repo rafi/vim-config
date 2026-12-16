@@ -29,7 +29,7 @@ local load = pack.once(function()
 	})
 end)
 
-pack.later(load)
+pack.command('Glance', load, { complete = true, desc = 'Glance' })
 
 local function glance(method)
 	return function()

@@ -1,9 +1,16 @@
 -- Visualize the undo history tree
 local pack = require('rafi.pack')
 
-pack.later(function()
+-- Its plugin/ defines the commands, replacing these stubs.
+pack.command({
+	'UndotreeToggle',
+	'UndotreeShow',
+	'UndotreeHide',
+	'UndotreeFocus',
+	'UndotreePersistUndo',
+}, function()
 	vim.pack.add({ 'https://github.com/mbbill/undotree' })
-end)
+end, { desc = 'Undo Tree' })
 
 vim.keymap.set(
 	'n',

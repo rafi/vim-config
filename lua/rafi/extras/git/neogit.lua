@@ -29,9 +29,7 @@ local function load()
 	})
 end
 
-pack.later(load)
-
--- Stub until the plugin loads, e.g. `nvim +Neogit`.
+-- Loads on :Neogit or the keys below.
 pack.command('Neogit', load, { desc = 'Open Neogit' })
 
 ---@param popup string

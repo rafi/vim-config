@@ -37,14 +37,21 @@ local load = pack.once(function()
 	})
 end)
 
-pack.later(load)
+-- neogit adds diffview unless git.codediff is enabled. Set it up as neogit's
+-- plugin/ file is sourced, so neogit's diffs get these settings.
+if not require('rafi.config').enabled('git.codediff') then
+	pack.on_event('SourcePost~*/neogit/plugin/neogit.lua', load)
+end
 
--- Stubs until the plugin loads, e.g. `nvim +DiffviewOpen`.
-pack.command(
-	{ 'DiffviewOpen', 'DiffviewFileHistory' },
-	load,
-	{ desc = 'Diffview' }
-)
+pack.command({
+	'DiffviewOpen',
+	'DiffviewClose',
+	'DiffviewFileHistory',
+	'DiffviewFocusFiles',
+	'DiffviewToggleFiles',
+	'DiffviewRefresh',
+	'DiffviewLog',
+}, load, { desc = 'Diffview' })
 
 vim.api.nvim_create_autocmd({ 'WinEnter', 'BufEnter' }, {
 	group = vim.api.nvim_create_augroup('rafi.diffview', {}),
