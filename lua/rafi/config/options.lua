@@ -175,6 +175,11 @@ vim.opt.winheight = 1 -- Minimum height for active window
 vim.opt.winminheight = 1 -- Minimum height for inactive window
 vim.opt.winborder = 'rounded' -- Default border style of floating windows
 
+if vim.g.started_by_firenvim == true then
+	vim.o.laststatus = 0
+	vim.opt.showtabline = 1
+end
+
 if vim.fn.has('nvim-0.13') == 1 then
 	vim.opt.shortmess:append('u')
 end

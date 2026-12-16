@@ -1,4 +1,9 @@
 -- Tabpage-based tabline with tab rename, window picker and jump mode
+
+if vim.g.started_by_firenvim then
+	return
+end
+
 local pack = require('rafi.pack')
 
 -- NOTE: Conflict: ui.bufferline also sets 'tabline'.
