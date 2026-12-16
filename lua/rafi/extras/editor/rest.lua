@@ -4,8 +4,8 @@ local pack = require('rafi.pack')
 local load = pack.once(function()
 	vim.pack.add({ 'https://github.com/rest-nvim/rest.nvim' })
 	require('rest-nvim').setup({ request = { skip_ssl_verification = true } })
-	-- rest.nvim defines `:Rest` in its ftplugin/http.lua, which missed the
-	-- FileType event that triggered this load, so re-fire it.
+	-- rest.nvim defines `:Rest` in its ftplugin/http.lua. When `:Rest` or
+	-- <Leader>ch loads it, re-fire ftplugins so open http buffers get it.
 	pack.refire_filetype('filetypeplugin')
 end)
 

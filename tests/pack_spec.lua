@@ -303,7 +303,7 @@ T['on_filetype()']['sources ftplugin files of plugins it added'] = function()
 	H.eq(counts, { ['rafi.test.old'] = 1 })
 end
 
-T['on_filetype()']['redetects buffers when a plugin adds ftdetect'] = function()
+T['on_filetype()']['redetects untyped buffers when a plugin adds ftdetect'] = function()
 	local dir = vim.fn.tempname()
 	vim.fn.mkdir(dir .. '/ftdetect', 'p')
 	local script = dir .. '/ftdetect/rafitest.vim'
@@ -313,6 +313,10 @@ T['on_filetype()']['redetects buffers when a plugin adds ftdetect'] = function()
 	vim.cmd.edit(vim.fn.fnameescape(dir .. '/a.rafitestdet'))
 	local buf = vim.api.nvim_get_current_buf()
 	H.eq(vim.bo[buf].filetype, '')
+	-- Has a filetype that isn't the trigger, so it isn't redetected.
+	vim.cmd.edit(vim.fn.fnameescape(dir .. '/b.rafitestdet'))
+	local other = vim.api.nvim_get_current_buf()
+	vim.bo[other].filetype = 'rafitestother'
 	local rtp = vim.o.rtp
 	local loaded = false
 	pack.on_filetype('rafitestdetect', function()
@@ -334,6 +338,7 @@ T['on_filetype()']['redetects buffers when a plugin adds ftdetect'] = function()
 	vim.fn.delete(dir, 'rf')
 	assert(ok, err)
 	H.eq(vim.bo[buf].filetype, 'rafitestdet')
+	H.eq(vim.bo[other].filetype, 'rafitestother')
 end
 
 -- vim.pack waits on the event loop while it installs a plugin, so another
@@ -369,8 +374,9 @@ end
 
 T['dev()'] = MiniTest.new_set()
 
--- A dev/ checkout is loaded like :packadd loads a plugin: on 'runtimepath',
--- plugin/ files sourced (once, even when added twice) and help tags built.
+-- A dev/ checkout is loaded like :packadd for plugin/ and doc/ only: on
+-- 'runtimepath', plugin/ files sourced (once, even when added twice) and
+-- help tags built. Its ftdetect/ and after/ are not loaded.
 T['dev()']['loads a checkout like packadd'] = function()
 	local dir = vim.fn.stdpath('config') .. '/dev/rafi-test-dev.nvim'
 	vim.fn.mkdir(dir .. '/plugin/sub', 'p')

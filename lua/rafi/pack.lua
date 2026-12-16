@@ -202,10 +202,12 @@ local function changes(before, fts, skip)
 	return change
 end
 
----Catch up loaded buffers on `change`. New ftdetect scripts redetect all
----normal buffers. Otherwise buffers of `fts` re-fire the changed groups,
----or re-set the filetype when an autocmd without a group was added, which
----re-runs every FileType autocmd.
+---Catch up loaded buffers on `change`. New ftdetect scripts redetect normal
+---buffers that have no filetype or one of `fts`. Others keep theirs until
+---their next `:edit`, so a lazy plugin can't re-run FileType everywhere.
+---Otherwise buffers of `fts` re-fire the changed groups, or re-set the
+---filetype when an autocmd without a group was added, which re-runs every
+---FileType autocmd.
 ---@param fts string[]
 ---@param change rafi.pack.FtChange
 local function catch_up(fts, change)
@@ -215,7 +217,11 @@ local function catch_up(fts, change)
 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 		if vim.api.nvim_buf_is_loaded(buf) then
 			local ft = vim.bo[buf].filetype
-			if change.detect and vim.bo[buf].buftype == '' then
+			if
+				change.detect
+				and vim.bo[buf].buftype == ''
+				and (ft == '' or vim.list_contains(fts, ft))
+			then
 				vim.api.nvim_buf_call(buf, function()
 					vim.cmd('filetype detect')
 				end)
@@ -257,8 +263,9 @@ local function load_filetype(fts, f)
 end
 
 ---Run once when any of the filetypes is first set, e.g. 'lua' or
----'tex,plaintex'. Runs on the next tick, then re-fires only what the
----loader added for open buffers of those filetypes (see load_filetype).
+---'tex,plaintex'. Exact filetypes only, 'c' does not match 'c.doxygen'.
+---Runs on the next tick, then re-fires only what the loader added for open
+---buffers of those filetypes (see load_filetype).
 ---@param filetypes string
 ---@param f fun()
 function M.on_filetype(filetypes, f)
