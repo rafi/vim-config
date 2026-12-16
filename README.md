@@ -705,7 +705,7 @@ linters and formatters with `rafi.util.lang`, plus any plugins listed.
 | `tailwind`       | Tailwind CSS language server |
 | `terraform`      | terraformls, tflint, validate linter and fmt formatters |
 | `tmux`           | Tmuxfile filetype, and `gK` opens `man tmux` at the word |
-| `toml`           | taplo language server (enabled by default) |
+| `toml`           | tombi language server (enabled by default) |
 | `typescript`     | vtsls language server for TypeScript/JavaScript |
 | `vue`            | vue_ls (hybrid mode) plus vtsls with `@vue/typescript-plugin` |
 | `yaml`           | yamlls with SchemaStore and Kubernetes schemas (enabled by default) |
