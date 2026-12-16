@@ -93,7 +93,10 @@ local load = pack.once(function()
 	end
 end)
 
-pack.on_event('BufReadPost,BufNewFile', load)
+-- Load after the first screen, its setup attaches buffers already open.
+pack.on_event('BufReadPost,BufNewFile', function()
+	pack.later(load)
+end)
 
 ---@param fn string
 local function gs(fn)

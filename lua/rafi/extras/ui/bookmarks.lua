@@ -17,13 +17,16 @@ end)
 
 pack.on_event('FileType', function()
 	-- Setup only attaches the current buffer, so also refresh the buffer
-	-- that fired the event, in case it isn't the current one.
+	-- that fired the event, in case it isn't the current one. Loads after
+	-- the first screen.
 	local buf = tonumber(vim.fn.expand('<abuf>'))
-	load()
-	vim.schedule(function()
-		if buf and vim.api.nvim_buf_is_valid(buf) then
-			require('bookmarks').refresh(buf)
-		end
+	pack.later(function()
+		load()
+		vim.schedule(function()
+			if buf and vim.api.nvim_buf_is_valid(buf) then
+				require('bookmarks').refresh(buf)
+			end
+		end)
 	end)
 end)
 
