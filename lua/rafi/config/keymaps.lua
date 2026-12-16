@@ -8,9 +8,6 @@
 
 local map = vim.keymap.set
 
----@diagnostic disable-next-line: deprecated
-local if_nil = vim.nonnil or vim.F.if_nil
-
 -- stylua: ignore start
 
 -- General keymaps. Rafi's keymaps further below override these.
@@ -264,7 +261,7 @@ map({ 'n', 'x' }, '<leader>gG', '<leader>sW', { remap = true, desc = 'Visual sel
 -- }}}
 -- Navigation {{{
 
-if if_nil(vim.g.elite_mode, false) then
+if vim.g.elite_mode then
 	-- Elite-mode: Arrow-keys resize window
 	map('n', '<Up>', '<cmd>resize +1<cr>', { desc = 'Increase Window Height' })
 	map('n', '<Down>', '<cmd>resize -1<cr>', { desc = 'Decrease Window Height' })
@@ -539,7 +536,7 @@ end
 -- Windows and buffers {{{
 
 -- When enabled, 'q' closes any window.
-if if_nil(vim.g.window_q_mapping, false) then
+if vim.g.window_q_mapping then
 	map('n', 'q', function()
 		local plugins = {
 			'blame',

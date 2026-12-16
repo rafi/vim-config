@@ -63,9 +63,23 @@ local function load_rafi(mod)
 	end)
 end
 
+---Point vim.F.if_nil and vim.nonnil at one function, so callers of either
+---work on every supported Neovim without a warning. Neovim 0.13 renamed
+---if_nil to nonnil and warns when if_nil is called, which plugins like
+---bufferline.nvim still do. Neovim 0.12 only has if_nil.
+local function shim_if_nil()
+	if vim.nonnil then
+		vim.F.if_nil = vim.nonnil
+	else
+		---@diagnostic disable-next-line: deprecated
+		vim.nonnil = vim.F.if_nil
+	end
+end
+
 ---Load options and autocmds now, keymaps after startup. Each user file in
 ---lua/config/ loads right after its rafi counterpart, so it can override it.
 function M.setup()
+	shim_if_nil()
 	warn_obsolete_files()
 	load_rafi('rafi.config.options')
 	load_user('config.options')
