@@ -53,6 +53,17 @@ function M.mason()
 	})
 	vim.pack.add({ 'https://github.com/mason-org/mason.nvim' })
 	setup_mason()
+	-- After mason installs a package, start enabled servers in open buffers,
+	-- in case it was one's binary. mason-lspconfig does this for the servers
+	-- it enables. This covers servers enabled directly.
+	require('mason-registry'):on(
+		'package:install:success',
+		vim.schedule_wrap(function()
+			if vim.fn.exists('#nvim.lsp.enable#FileType') == 1 then
+				vim.cmd.doautoall('nvim.lsp.enable FileType')
+			end
+		end)
+	)
 end
 
 -- Code actions

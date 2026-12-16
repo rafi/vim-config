@@ -18,14 +18,6 @@ local ensure_installed = {
 pack.later(function()
 	require('rafi.util.lsp').mason()
 	local mr = require('mason-registry')
-	mr:on('package:install:success', function()
-		vim.defer_fn(function()
-			-- trigger FileType event to possibly load this newly installed LSP server
-			local buf = vim.api.nvim_get_current_buf()
-			vim.api.nvim_exec_autocmds('FileType', { buffer = buf })
-		end, 100)
-	end)
-
 	local tools = vim.list_extend(
 		vim.deepcopy(ensure_installed),
 		require('rafi.util.lang').tools
