@@ -3,7 +3,9 @@
 -- https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/plugins/extras/coding/blink.lua
 local pack = require('rafi.pack')
 
-pack.on_event('InsertEnter,CmdlineEnter', function()
+-- Load with lspconfig, so its LSP capabilities reach the first buffer's
+-- clients. Insert and cmdline still load it when no file was opened.
+pack.on_event('BufReadPre,BufNewFile,InsertEnter,CmdlineEnter', function()
 	vim.pack.add({
 		'https://github.com/rafamadriz/friendly-snippets',
 		-- Tagged releases download a prebuilt fuzzy matcher library.

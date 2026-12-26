@@ -45,7 +45,8 @@ end
 
 -- Sources that other extras add to blink.cmp (AI completion, dadbod).
 -- Register them at the top level of the extra file: coding.blink reads
--- them once, when blink loads on the first InsertEnter or CmdlineEnter.
+-- them once, when blink loads on the first file read, InsertEnter or
+-- CmdlineEnter.
 ---@class rafi.blink.Source
 ---@field id string
 ---@field provider blink.cmp.SourceProviderConfigPartial

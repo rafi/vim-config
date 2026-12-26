@@ -55,6 +55,27 @@ T['lazy-loads on events'] = function()
 	H.eq(child.v.errmsg, '')
 end
 
+-- Clients start on FileType, so blink's capabilities must be in
+-- vim.lsp.config['*'] by then. insertTextMode is one only blink sets.
+T['sets blink LSP capabilities before FileType'] = function()
+	child.lua([[
+		vim.api.nvim_create_autocmd('FileType', {
+			once = true,
+			callback = function()
+				_G.insert_text_mode = vim.tbl_get(
+					vim.lsp.config['*'] or {},
+					'capabilities',
+					'textDocument',
+					'completion',
+					'insertTextMode'
+				)
+			end,
+		})
+	]])
+	child.cmd('edit ' .. H.root .. '/init.lua')
+	H.eq(child.lua_get('_G.insert_text_mode'), 1)
+end
+
 -- vim.pack.add() in config plugin/ and extras files runs after init, so it
 -- sources the plugin's own plugin/ files itself. They must run exactly once.
 T['sources plugin/ files once'] = function()
