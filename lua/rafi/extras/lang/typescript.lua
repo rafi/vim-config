@@ -7,6 +7,9 @@ local function lsp()
 	return require('rafi.util.lsp')
 end
 
+---@diagnostic disable-next-line: deprecated
+local uri_from_bufnr = vim.uri and vim.uri.from_bufnr or vim.uri_from_bufnr
+
 require('rafi.util.lang').add({
 	servers = {
 		vtsls = true,
@@ -35,7 +38,7 @@ require('rafi.util.lang').add({
 				function()
 					lsp().execute({
 						command = 'typescript.findAllFileReferences',
-						arguments = { vim.uri_from_bufnr(0) },
+						arguments = { uri_from_bufnr(0) },
 						open = true,
 					})
 				end,
