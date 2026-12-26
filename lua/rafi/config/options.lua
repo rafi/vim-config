@@ -144,10 +144,10 @@ vim.opt.number = false
 vim.opt.relativenumber = false
 
 vim.opt.title = true
-vim.opt.titlestring = '%<%F%=%l/%L - nvim'
+vim.opt.titlestring = '%<%{pathshorten(expand("%:p:~"))}%m'
 vim.opt.textwidth = 80 -- Text width maximum chars before wrapping
 vim.opt.mouse = 'nv' -- Enable mouse in normal and visual modes only
-vim.opt.mousescroll = 'ver:1,hor:1'
+vim.opt.mousescroll = 'ver:2,hor:2'
 vim.opt.spelloptions:append('camel')
 vim.opt.diffopt:append({
 	'indent-heuristic',
