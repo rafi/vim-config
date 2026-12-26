@@ -576,6 +576,7 @@ Extra: `editor.<name>`
 | `packman`         | [rafi/packman.nvim] | Review and apply vim.pack plugin updates in a picker (enabled by default) |
 | `quickhl`         | [t9md/vim-quickhl] | Highlight words quickly |
 | `rest`            | [rest-nvim/rest.nvim] | Fast Neovim http client written in Lua |
+| `smart-splits-tern` | [smart-splits-nvim/smart-splits.nvim] | Seamless navigation between Tern panes and nvim splits with [ayamir/smart-splits-backend-tern] |
 | `snacks-explorer` | [folke/snacks.nvim] | File explorer sidebar, also opens directories (enabled by default) |
 | `snacks-picker`   | [folke/snacks.nvim] | Snacks picker keys and `vim.ui.select`. Keys another picker maps win (enabled by default) |
 | `suda`            | [lambdalisue/vim-suda] | Read or write files with sudo |
@@ -623,6 +624,8 @@ Extra: `editor.<name>`
 [dmtrKovalenko/fff]: https://github.com/dmtrKovalenko/fff
 [rafi/packman.nvim]: https://github.com/rafi/packman.nvim
 [nvim-telescope/telescope.nvim]: https://github.com/nvim-telescope/telescope.nvim
+[smart-splits-nvim/smart-splits.nvim]: https://github.com/smart-splits-nvim/smart-splits.nvim
+[ayamir/smart-splits-backend-tern]: https://github.com/ayamir/smart-splits-backend-tern
 [christoomey/vim-tmux-navigator]: https://github.com/christoomey/vim-tmux-navigator
 [folke/todo-comments.nvim]: https://github.com/folke/todo-comments.nvim
 [folke/trouble.nvim]: https://github.com/folke/trouble.nvim
