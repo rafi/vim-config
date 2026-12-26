@@ -101,8 +101,9 @@ require('snacks').setup({
 		sources = {
 			files = {
 				hidden = true,
-				ignored = true,
-				exclude = { '.git', '.cache', '.tests', '.helm' },
+				ignored = false,
+				args = { '--no-ignore-vcs' },
+				exclude = { '.git', '.cache' },
 			},
 			-- The 'default' preset, bigger and with a wider diff preview.
 			-- Narrow screens keep the stacked 'vertical' preset.
@@ -121,7 +122,7 @@ require('snacks').setup({
 			grep = {
 				hidden = true,
 				ignored = true,
-				exclude = { '.git', '.cache', '.tests', '.helm' },
+				exclude = { '.git', '.cache' },
 			},
 		},
 		win = {
