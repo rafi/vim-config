@@ -14,9 +14,12 @@ require('rafi.pack').on_filetype('lua', function()
 	-- Setup creates the :LazyDev command.
 	require('lazydev').setup({
 		library = {
-			{ path = '${3rd}/luv/library', words = { 'vim%.uv' } },
 			{ path = lib('snacks.nvim'), words = { 'Snacks' } },
-			{ path = lib('nvim-lspconfig'), words = { 'lspconfig.settings' } },
+			-- Load nvim-lspconfig's generated types for `lspconfig.settings.*` annotations.
+			-- { path = lib('nvim-lspconfig'), words = { 'lspconfig.settings' } },
+			{ path = 'nvim-lspconfig/lua/lspconfig/types/lsp', words = { 'lspconfig%.settings%.' } },
+			-- Load LuaLS's bundled luv types when `vim.uv` is found (Neovim < 0.12).
+			-- { path = '${lua_ls}/luv/library', words = { 'vim%.uv' } },
 		},
 	})
 end)
